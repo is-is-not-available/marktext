@@ -100,8 +100,9 @@ export default function htmlTag(
 ) {
     const { tag, openTag, closeTag, children } = token;
 
-    // `<br>` is a void tag, but its marker still hides with the cursor.
-    const className = children?.length || tag === 'br'
+    // Keep empty fragment targets in the DOM, revealing their source only for editing.
+    const isAnchor = tag === 'a' && closeTag && (token.attrs.id || token.attrs.name);
+    const className = children?.length || tag === 'br' || isAnchor
         ? this.getClassName(outerClass, block, token, cursor)
         : CLASS_NAMES.MU_GRAY;
     const tagClassName

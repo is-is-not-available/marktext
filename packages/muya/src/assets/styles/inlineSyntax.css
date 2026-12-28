@@ -674,6 +674,15 @@ blockquote .mu-hide.mu-math > .mu-math-render {
     font-size: 0.9em;
 }
 
+.mu-embedded-image-url > .mu-hide {
+    font-size: 0;
+    white-space: nowrap;
+}
+
+.mu-embedded-image-url::after {
+    content: ']: ' attr(data-format);
+}
+
 .mu-reference-title {
     margin: 0 5px;
 

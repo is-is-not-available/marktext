@@ -57,3 +57,34 @@ describe('inline <br> marker', () => {
         expect(marker.classList.contains(CLASS_NAMES.MU_HIDE)).toBe(false);
     });
 });
+
+describe('document layout in the editor', () => {
+    it('hides empty fragment markup and keeps the id and editable source', () => {
+        const source = '# <a id="part-2"></a>Part two\n';
+        const muya = boot(source);
+        const anchor = muya.domNode.querySelector('a#part-2')!;
+        expect(anchor.previousElementSibling?.classList.contains('mu-hide')).toBe(true);
+        expect(anchor.nextElementSibling?.classList.contains('mu-hide')).toBe(true);
+        muya.editor.scrollPage!.firstContentInDescendant()!.setCursor(6, 6, true);
+        expect(muya.domNode.querySelector('.mu-html-tag')?.textContent).toContain('id="part-2"');
+        expect(muya.getMarkdown()).toBe(source);
+    });
+
+    it('clips embedded image definitions without changing the source or ordinary links', () => {
+        const definition = '[ref]: data:image/png;base64,AAAA "example"';
+        const source = `[site]: https://example.org/\n\n${definition}\n`;
+        const muya = boot(source);
+        const urls = muya.domNode.querySelectorAll('.mu-embedded-image-url');
+        expect(urls).toHaveLength(1);
+        expect(urls[0].textContent).toContain('data:image/png;base64,AAAA');
+        muya.editor.scrollPage!.lastContentInDescendant()!.setCursor(14, 14, true);
+        expect(muya.domNode.querySelector('.mu-embedded-image-url')).toBeNull();
+        expect(muya.getMarkdown()).toBe(source);
+    });
+
+    it('marks just the standalone page break for preview', () => {
+        const muya = boot('first\n\n<!-- pagebreak -->\n\n<!-- other -->\n\nsecond');
+        expect(muya.domNode.querySelectorAll('.mu-html-preview.mu-page-break')).toHaveLength(1);
+        expect(muya.getMarkdown()).toContain('<!-- pagebreak -->');
+    });
+});

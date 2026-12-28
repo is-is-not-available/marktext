@@ -1,5 +1,6 @@
 import { escapeHTML, unescapeHTML } from '@muyajs/core'
 import { isImportedTheme } from 'common/theme'
+import notionPrintCss from '@/assets/themes/notion/print.css?raw'
 import { isCssFilename, readThemeFile } from './themeFiles'
 import { notionCss } from './themeColor'
 import { deepClone } from '../util'
@@ -63,6 +64,7 @@ export const getCssForOptions = async(options: PdfCssOptions): Promise<string> =
   }
   // Use the selected palette across the entire exported page, including gutters.
   output += custom || notionCss(name) + '\nbody{background-color:var(--nt-bg-color);}'
+  if (isPrintable && !custom) output += notionPrintCss
   output += '\n'
 
   // Font options. Emitted AFTER the theme CSS so the "Overwrite theme font"

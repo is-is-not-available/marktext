@@ -2,6 +2,7 @@ import type { Muya } from '../../../muya';
 import type { IHtmlBlockState, TState } from '../../../state/types';
 import { CLASS_NAMES, PREVIEW_DOMPURIFY_CONFIG } from '../../../config';
 import { sanitize } from '../../../utils';
+import { isPageBreak } from '../../../utils/documentLayout';
 import { getImageSrc } from '../../../utils/image';
 import logger from '../../../utils/logger';
 import Parent from '../../base/parent';
@@ -54,6 +55,7 @@ class HTMLPreview extends Parent {
             this._html = html;
 
         const { disableHtml } = this.muya.options;
+        this.domNode!.classList.toggle('mu-page-break', isPageBreak(html));
         const htmlContent = sanitize(html, PREVIEW_DOMPURIFY_CONFIG, disableHtml) as string;
 
         if (isEmptyHtmlBlock(htmlContent)) {

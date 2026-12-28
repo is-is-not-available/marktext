@@ -2,6 +2,7 @@ import type { ILexOption } from './types';
 import { Marked } from 'marked';
 import { markedHighlight } from 'marked-highlight';
 import Prism from 'prismjs';
+import { isImageRow, isPageBreak } from '../documentLayout';
 import compactNestedLists from './compactNestedLists';
 import emojiExtension from './extensions/emoji';
 import fancyListsHtmlExtension from './extensions/fancyListsHtml';
@@ -41,13 +42,30 @@ function highlight(code: string, lang: string) {
     return Prism.highlight(code, grammar, lang);
 }
 
-export function getHighlightHtml(src: string, options: ILexOption = {}) {
+export function getHighlightHtml(src: string, options: ILexOption & { exportLayout?: boolean } = {}) {
     options = Object.assign({}, DEFAULT_OPTIONS, options);
     const { footnote, frontMatter, texMathDollars, texMathGfm, texMathSingleBackslash, texMathDoubleBackslash, superSubScript, highlightSyntax, inlineDiff, multilineBlockquote, fancyLists }
         = options;
 
     // Use a fresh Marked instance; repeated use() chains walkTokens and corrupts repeated renders.
     const marked = new Marked(markedHighlight({ highlight }), referenceDefinitionTabs());
+
+    if (options.exportLayout) {
+        marked.use({
+            renderer: {
+                html(token) {
+                    if (token.block && isPageBreak(token.raw))
+                        return '<div class="mu-page-break"></div>\n';
+                    return false;
+                },
+                paragraph(token) {
+                    if (!isImageRow(token.tokens))
+                        return false;
+                    return `<p class="mu-image-row">${this.parser.parseInline(token.tokens)}</p>\n`;
+                },
+            },
+        });
+    }
 
     marked.use({
         walkTokens: walkTokens({ texMathDollars, texMathGfm }),

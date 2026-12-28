@@ -5,17 +5,14 @@ import { CLASS_NAMES } from '../../config';
 
 export default function referenceDefinition(
     this: Renderer,
-    { h, block, token }: ISyntaxRenderOptions & { token: ReferenceDefinitionToken },
+    { h, block, token, cursor, outerClass }: ISyntaxRenderOptions & { token: ReferenceDefinitionToken },
 ) {
     const className = CLASS_NAMES.MU_REFERENCE_MARKER;
     const {
         leftBracket,
         label,
         backlash,
-        // rightBracket,
-        // leftHrefMarker,
-        // href,
-        // rightHrefMarker,
+        href,
         titleMarker,
         title,
         rightTitleSpace,
@@ -57,6 +54,10 @@ export default function referenceDefinition(
         token,
     );
     const backlashStart = start + leftBracket.length + label.length;
+    // Retain the source text and its offsets. Only clip the display of embedded
+    // image data, and reveal it for editing or a search hit like other markers.
+    const format = /^data:image\/([\w.+-]{1,32})[;,]/i.exec(href)?.[1];
+    const compact = format && this.getClassName(outerClass, block, token, cursor) === CLASS_NAMES.MU_HIDE;
 
     return [
         h(`span.${className}`, leftBracketContent),
@@ -77,13 +78,14 @@ export default function referenceDefinition(
             token,
         ),
         h(
-            `span.${className}`,
+            `span.${className}${compact ? '.mu-embedded-image-url' : ''}`,
             {
                 attrs: {
                     spellcheck: 'false',
+                    ...(compact ? { 'data-format': format.toUpperCase() } : {}),
                 },
             },
-            middleContent,
+            compact ? [h('span.mu-hide', middleContent)] : middleContent,
         ),
         h(`span.${CLASS_NAMES.MU_REFERENCE_TITLE}`, titleContent),
         h(

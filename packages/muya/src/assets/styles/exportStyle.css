@@ -372,7 +372,15 @@
     vertical-align: text-bottom;
 }
 
+.markdown-body > .mu-page-break {
+    display: none;
+}
+
 @media print {
+    .markdown-body > .mu-page-break:not(:first-child) + * {
+        break-before: page;
+    }
+
     .markdown-body .markdown-alert-title {
         break-after: avoid;
     }

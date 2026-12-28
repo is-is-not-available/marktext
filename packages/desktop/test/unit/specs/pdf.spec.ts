@@ -188,6 +188,8 @@ describe('getCssForOptions', () => {
 
     expect(printable).toContain('@media print{@page{')
     expect(styledHtml).not.toContain('@media print')
+    expect(printable).toContain(':has(> .mu-page-break)')
+    expect(styledHtml).not.toContain(':has(> .mu-page-break)')
   })
 })
 

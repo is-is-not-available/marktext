@@ -55,6 +55,14 @@ body article.print-container {
     margin: 0 auto;
     padding: 0;
   }
+  /* Empty inline anchors at a page boundary otherwise resolve to the
+     previous page in Chromium's PDF destination list. */
+  body article.markdown-body a[id]:empty:not([href]) {
+    display: inline-block;
+    width: 0;
+    height: 1em;
+    vertical-align: top;
+  }
   body article.markdown-body table {
     display: table;
   }

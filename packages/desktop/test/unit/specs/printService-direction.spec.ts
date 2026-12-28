@@ -44,6 +44,31 @@ describe('MarkdownPrint — text direction on the print container', () => {
     expect(container?.hasAttribute('dir')).toBe(false)
   })
 
+  it('resolves links against the printed anchor when the editor owns the same id', async() => {
+    const editor = document.createElement('a')
+    editor.id = 'part-2'
+    document.body.appendChild(editor)
+    try {
+      const printer = new MarkdownPrint()
+      await printer.renderMarkdown(
+        '<a href="#part-2">Next</a><a href="https://example.org/#part-2">External</a>' +
+        '<a id="part-2"></a><span id="mt-print-part-2"></span>'
+      )
+      const container = document.querySelector('article.print-container')
+      const target = container?.querySelector('a[id]')
+      if (!container || !target) throw new Error('Missing print target')
+      const links = container.querySelectorAll('a[href]')
+      expect(document.getElementById(target.id)).toBe(target)
+      expect(links[0].getAttribute('href')).toBe('#' + target.id)
+      expect(links[1].getAttribute('href')).toBe('https://example.org/#part-2')
+      expect(editor.id).toBe('part-2')
+      printer.clearup()
+      expect(document.getElementById(target.id)).toBeNull()
+    } finally {
+      editor.remove()
+    }
+  })
+
   it('waits for notation fonts before allowing PDF export', async() => {
     let finishLoading!: () => void
     const loading = new Promise<void>((resolve) => {

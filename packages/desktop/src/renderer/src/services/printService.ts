@@ -1,3 +1,31 @@
+// The editor stays mounted during printing. Chromium resolves duplicate ids
+// against the hidden editor first, leaving PDF links without a destination.
+const isolatePrintAnchors = (container: HTMLElement): void => {
+  const targets = new Map<string, string>()
+  const ids = new Set(Array.from(container.querySelectorAll('[id]'), element => element.id))
+  for (const anchor of container.querySelectorAll('a[id]')) {
+    const id = anchor.id
+    if (!id || !document.getElementById(id) || targets.has(id)) continue
+    let printId = 'mt-print-' + id
+    while (ids.has(printId) || document.getElementById(printId)) printId = 'mt-' + printId
+    ids.add(printId)
+    targets.set(id, printId)
+    anchor.id = printId
+  }
+  if (!targets.size) return
+  for (const link of container.querySelectorAll('a[href^="#"]')) {
+    const fragment = (link.getAttribute('href') ?? '').slice(1)
+    let id = fragment
+    try {
+      id = decodeURIComponent(fragment)
+    } catch {
+      // A literal percent sign can be part of an HTML id.
+    }
+    const target = targets.get(id) ?? targets.get(fragment)
+    if (target) link.setAttribute('href', '#' + target)
+  }
+}
+
 class MarkdownPrint {
   private container: HTMLElement | null = null
 
@@ -21,6 +49,7 @@ class MarkdownPrint {
     }
     this.container = printContainer
     printContainer.innerHTML = html
+    isolatePrintAnchors(printContainer)
 
     document.body.appendChild(printContainer)
     // The print container is hidden on screen, so layout does not request its fonts.

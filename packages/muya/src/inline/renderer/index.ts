@@ -5,6 +5,7 @@ import type { ImageMounts } from '../resources/imageMounts';
 import type { IContainerRenderOptions, IInlineCursor, IInlineEnvironment, IRenderBlock } from './types';
 import { CLASS_NAMES } from '../../config';
 import { conflict } from '../../utils';
+import { isImageRow } from '../../utils/documentLayout';
 import { h } from '../../utils/snabbdom';
 import { vnodeToHTML } from '../../utils/vnodeToHTML';
 import { intersectingHighlights } from '../model/ranges';
@@ -204,7 +205,8 @@ class Renderer {
                 continue;
             rendered.set(token, session.renderToken({ h, cursor, block, token, childNodes }));
         }
-        const root = h('span', childNodes(tokens));
+        const nodes = childNodes(tokens);
+        const root = h('span', isImageRow(tokens) ? [h('span.mu-image-row', nodes)] : nodes);
         if (readingSpans)
             collectReadingSpans(root, readingSpans);
         const rawHtml = vnodeToHTML(root);

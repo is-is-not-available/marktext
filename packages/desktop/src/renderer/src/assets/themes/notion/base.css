@@ -153,6 +153,7 @@ SOFTWARE.
   margin:1.5em 0;
 }
 
+.mu-container span.mu-link,
 :is(.mu-container, .markdown-body) a:not(.mu-copy-header-link) {
   color: var(--nt-url-text-color);
   text-decoration: none;
@@ -547,3 +548,37 @@ SOFTWARE.
 
 .markdown-body pre, .markdown-body pre code { white-space: pre-wrap !important; overflow-wrap: anywhere; }
 .markdown-body tr { break-inside: avoid; }
+
+.mu-container span.mu-link[href^="#"],
+.markdown-body a[href^="#"] {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: baseline;
+}
+
+.mu-container .mu-html-preview.mu-page-break {
+  border-top: 1px dashed var(--editorColor30);
+  margin: 1.5em 0;
+}
+
+:is(.mu-container, .markdown-body) .mu-image-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .4em;
+  break-inside: avoid-page;
+}
+
+:is(.mu-container, .markdown-body) .mu-image-row > :is(img, .mu-inline-image) {
+  flex: 1 1 6em;
+  min-width: 0;
+  object-fit: contain;
+  margin: 0;
+}
+
+.mu-container .mu-image-row > :is(.mu-plain-text, .mu-image-marked-text.mu-hide) {
+  position: absolute;
+  width: 0;
+  overflow: hidden;
+}
