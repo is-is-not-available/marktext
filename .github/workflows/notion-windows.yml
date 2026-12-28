@@ -40,9 +40,6 @@ jobs:
           mkdir -p installer
           if [[ "$GITHUB_EVENT_NAME" == push ]]; then
             TAG=$(head -n 1 .github/notion-release.md | tr -d '\r')
-            tail -n +2 .github/notion-release.md > installer/notes.md
-          else
-            echo 'MarkText Notion · Windows x64' > installer/notes.md
           fi
           if [[ -z "$TAG" || "$TAG" == preview ]]; then
             echo "version=preview-${GITHUB_SHA:0:8}" >> "$GITHUB_OUTPUT"
@@ -56,6 +53,11 @@ jobs:
           if [[ -s existing-tag ]]; then
             echo '::error::Tag already exists. Choose a new version.'
             exit 1
+          fi
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            tail -n +2 .github/notion-release.md > installer/notes.md
+          else
+            echo 'MarkText Notion · Windows x64' > installer/notes.md
           fi
           echo "version=${TAG#notion-v}" >> "$GITHUB_OUTPUT"
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
@@ -93,7 +95,14 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           Move-Item -LiteralPath "../../dist/$file" -Destination ../../installer
           $hash = (Get-FileHash -Algorithm SHA256 "../../installer/$file").Hash.ToLowerInvariant()
-          "$hash  $file" | Set-Content -Encoding ascii ../../installer/SHA256SUMS.txt
+          "$hash  $file`n" | Set-Content -NoNewline -Encoding ascii ../../installer/SHA256SUMS.txt
+
+      - name: Verify the installer checksum
+        shell: bash
+        working-directory: installer
+        run: |
+          sha256sum --check SHA256SUMS.txt
+          cat SHA256SUMS.txt >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@v7.0.2
         with:
