@@ -18,6 +18,7 @@ export default defineConfig({
   plugins: [vue()],
   test: {
     environment: 'jsdom',
+    css: { include: [/\/assets\/themes\/notion\//] },
     include: ['test/unit/specs/**/*.spec.ts'],
     globals: true,
     execArgv: nodeWebStorageOff

@@ -144,43 +144,9 @@
     },
     "theme": {
       "theme": "&Tema",
-      "dark": "Oscuro",
       "followThemDisabled": "Selección de tema desactivada al seguir el tema del sistema",
       "lightThemes": "Temas Claros",
-      "darkThemes": "Temas Oscuros",
-      "ayuDark": "Ayu Oscuro",
-      "ayuLight": "Ayu Claro",
-      "ayuMirage": "Ayu Mirage",
-      "cadmiumDark": "Cadmio Oscuro",
-      "cadmiumLight": "Cadmio Claro",
-      "catppuccinLatte": "Catppuccin Latte",
-      "catppuccinMocha": "Catppuccin Mocha",
-      "cyberdream": "cyberdream",
-      "dracula": "Dracula",
-      "everforestDark": "Everforest Oscuro",
-      "everforestLight": "Everforest Claro",
-      "graphiteLight": "Grafito Claro",
-      "gruvboxDark": "Gruvbox Oscuro",
-      "gruvboxLight": "Gruvbox Claro",
-      "horizonDark": "Horizon Oscuro",
-      "kanagawa": "Kanagawa",
-      "materialDark": "Material Oscuro",
-      "monokaiPro": "Monokai Pro",
-      "nightfox": "Nightfox",
-      "nord": "Nord",
-      "oneDark": "One Dark",
-      "oxocarbonDark": "Oxocarbon Oscuro",
-      "palenight": "Palenight",
-      "rosePine": "Rosé Pine",
-      "rosePineDawn": "Rosé Pine Dawn",
-      "rosePineMoon": "Rosé Pine Moon",
-      "solarizedDark": "Solarized Oscuro",
-      "solarizedLight": "Solarized Claro",
-      "synthwave84": "Synthwave '84",
-      "tokyoNight": "Tokyo Night",
-      "tokyoNightLight": "Tokyo Night Claro",
-      "tokyoNightStorm": "Tokyo Night Storm",
-      "ulyssesLight": "Ulises Claro"
+      "darkThemes": "Temas Oscuros"
     }
   },
   "contextMenu": {
@@ -389,11 +355,6 @@
         "default": "Predeterminado",
         "simple": "Simple",
         "styled": "Con estilo"
-      },
-      "themes": {
-        "academic": "Académico",
-        "default": "GitHub (Predeterminado)",
-        "liber": "Liber"
       }
     }
   },
@@ -707,6 +668,8 @@
       "lightModeTheme": "Tema de modo claro",
       "darkModeTheme": "Tema de modo oscuro",
       "customCss": "CSS Personalizado",
+      "importCss": "Importar CSS",
+      "importFailed": "No se pudo importar {names}. Elige un archivo CSS independiente de hasta 1 MB.",
       "chooseTheme": "Elegir tema",
       "chooseFor": "Elegir {name}",
       "searchThemes": "Buscar temas",

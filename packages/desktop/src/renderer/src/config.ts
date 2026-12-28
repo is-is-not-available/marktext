@@ -13,5 +13,3 @@ export const DEFAULT_STYLE = Object.freeze({
   hideScrollbar: false,
   theme: 'light'
 })
-
-export { railscastsThemes, oneDarkThemes } from '../../common/theme'

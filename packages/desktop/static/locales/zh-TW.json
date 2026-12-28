@@ -144,43 +144,9 @@
     },
     "theme": {
       "theme": "主題(&T)",
-      "dark": "深色",
       "followThemDisabled": "跟隨系統主題時無法選擇主題",
       "lightThemes": "淺色主題",
-      "darkThemes": "深色主題",
-      "ayuDark": "Ayu 深色",
-      "ayuLight": "Ayu 淺色",
-      "ayuMirage": "Ayu Mirage",
-      "cadmiumDark": "Cadmium 深色",
-      "cadmiumLight": "Cadmium 淺色",
-      "catppuccinLatte": "Catppuccin Latte",
-      "catppuccinMocha": "Catppuccin Mocha",
-      "cyberdream": "cyberdream",
-      "dracula": "Dracula",
-      "everforestDark": "Everforest 深色",
-      "everforestLight": "Everforest 淺色",
-      "graphiteLight": "Graphite 淺色",
-      "gruvboxDark": "Gruvbox 深色",
-      "gruvboxLight": "Gruvbox 淺色",
-      "horizonDark": "Horizon 深色",
-      "kanagawa": "Kanagawa",
-      "materialDark": "Material 深色",
-      "monokaiPro": "Monokai Pro",
-      "nightfox": "Nightfox",
-      "nord": "Nord",
-      "oneDark": "One Dark",
-      "oxocarbonDark": "Oxocarbon 深色",
-      "palenight": "Palenight",
-      "rosePine": "Rosé Pine",
-      "rosePineDawn": "Rosé Pine Dawn",
-      "rosePineMoon": "Rosé Pine Moon",
-      "solarizedDark": "Solarized 深色",
-      "solarizedLight": "Solarized 淺色",
-      "synthwave84": "Synthwave '84",
-      "tokyoNight": "Tokyo Night",
-      "tokyoNightLight": "Tokyo Night 淺色",
-      "tokyoNightStorm": "Tokyo Night Storm",
-      "ulyssesLight": "Ulysses 淺色"
+      "darkThemes": "深色主題"
     }
   },
   "contextMenu": {
@@ -344,7 +310,7 @@
     },
     "theme": {
       "label": "主題",
-      "description": "您可以透過選擇主題或建立手工製作的主題來變更文件外觀。",
+      "description": "匯入一次即可在編輯器和匯出視窗中分別選用。請只匯入來源可信的 CSS。",
       "theme": "主題"
     },
     "headerFooter": {
@@ -389,11 +355,6 @@
         "default": "預設",
         "simple": "簡單",
         "styled": "樣式"
-      },
-      "themes": {
-        "academic": "學術",
-        "default": "GitHub（預設）",
-        "liber": "Liber"
       }
     }
   },
@@ -707,6 +668,8 @@
       "lightModeTheme": "淺色模式主題",
       "darkModeTheme": "深色模式主題",
       "customCss": "自訂 CSS",
+      "importCss": "匯入 CSS",
+      "importFailed": "無法匯入 {names}。請選擇不超過 1 MB 且不含外部匯入的有效 CSS 檔案。",
       "chooseTheme": "選擇主題",
       "chooseFor": "選擇{name}",
       "searchThemes": "搜尋主題",

@@ -97,6 +97,7 @@ export interface PreferencesState {
   followSystemTheme: boolean
   lightModeTheme: string
   darkModeTheme: string
+  importedThemes: string[]
   customCss: string
 
   spellcheckerEnabled: boolean
@@ -223,6 +224,7 @@ export const usePreferencesStore = defineStore('preferences', {
     followSystemTheme: true,
     lightModeTheme: 'light',
     darkModeTheme: 'dark',
+    importedThemes: [],
     customCss: '',
 
     spellcheckerEnabled: false,

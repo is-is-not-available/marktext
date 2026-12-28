@@ -1,0 +1,549 @@
+/*
+Adapted from Notion for Typora v1.2.1, including all six palettes.
+https://github.com/adrian-fuertes/typora-notion-theme
+
+MIT License
+
+Copyright (c) 2022 adrian-fuertes
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+
+:root {
+  /* MarkText shell and Muya */
+  --editorBgColor: var(--nt-bg-color);
+  --editorColor: var(--nt-body-text-color);
+  --editorColor80: var(--nt-text-color);
+  --editorColor60: var(--nt-control-text-color);
+  --editorColor50: var(--nt-control-text-color);
+  --editorColor30: color-mix(in srgb, var(--nt-text-color) 30%, var(--nt-bg-color));
+  --editorColor10: var(--nt-text-accent-color);
+  --editorColor04: var(--nt-bg-color-dark);
+  --sideBarBgColor: var(--nt-side-bar-bg-color);
+  --sideBarColor: var(--nt-side-bar-text-color);
+  --sideBarTextColor: var(--nt-control-text-color);
+  --sideBarTitleColor: var(--nt-side-bar-text-color);
+  --sideBarItemHoverBgColor: var(--nt-item-hover-bg-color);
+  --itemBgColor: var(--nt-active-file-bg-color);
+  --linkColor: var(--nt-url-text-color);
+  --selectionColor: var(--nt-select-text-bg-color);
+  --highlightColor: var(--nt-text-highlight-bg);
+  --tableBorderColor: var(--nt-text-accent-color);
+  --codeBlockBgColor: var(--nt-code-fence-bg-color);
+  --codeBlockColor: var(--nt-cm-variable);
+  --codeBgColor: var(--nt-code-fence-bg-color);
+  --themeColor: var(--nt-todo-bg-color);
+}
+
+.markdown-body {
+  font-family: var(--nt-font-family);
+  font-size: var(--nt-font-size);
+  line-height: 1.6;
+}
+
+:is(.mu-container, .markdown-body) {
+  -webkit-font-smoothing: antialiased;
+  color: var(--nt-body-text-color) !important;
+  background-color:var(--nt-bg-color) !important;
+  caret-color:var(--nt-text-cursor-color);
+  overflow-wrap:anywhere;
+  -webkit-print-color-adjust:exact;
+  print-color-adjust:exact;
+  --table-border-color:var(--nt-text-accent-color);
+  --editor-color:var(--nt-body-text-color);
+  --editor-bg-color:var(--nt-bg-color);
+  --code-block-bg-color: var(--nt-code-fence-bg-color);
+  --code-block-color:var(--nt-cm-variable);
+  --theme-color: var(--nt-todo-bg-color);
+  --link-color: var(--nt-url-text-color);
+  --highlight-color:var(--nt-text-highlight-bg);
+}
+
+:is(.mu-container, .markdown-body) :is(h1,h2,h3,h4,h5,h6) {
+  position: relative;
+  margin-top: 32px;
+  margin-bottom: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  cursor: text;
+  border:0 !important;
+  padding:0;
+  letter-spacing:normal;
+  font-family: inherit;
+  break-after:avoid-page;
+}
+
+:is(.mu-container, .markdown-body) h1 {
+  padding-bottom: 0.3em;
+  font-size: 2.2em;
+  line-height: 1.3;
+  color: var(--nt-light-trait-100) !important;
+}
+
+:is(.mu-container, .markdown-body) h2 {
+  padding-bottom: 0.3em;
+  font-size: 1.75em;
+  line-height: 1.225;
+  color: var(--nt-light-trait-200) !important;
+}
+
+:is(.mu-container, .markdown-body) h3 {
+  font-size: 1.4em;
+  line-height: 1.43;
+  color: var(--nt-light-trait-300) !important;
+}
+
+:is(.mu-container, .markdown-body) h4 {
+  font-size: 1.2em;
+  color: var(--nt-light-trait-400) !important;
+}
+
+:is(.mu-container, .markdown-body) h5 {
+  font-size: 1em;
+  color: var(--nt-light-trait-400) !important;
+}
+
+:is(.mu-container, .markdown-body) h6 {
+  font-size: 1em;
+  color: var(--nt-light-trait-400) !important;
+}
+
+:is(.mu-container, .markdown-body) :is(p,blockquote,ul,ol,dl,table) {
+  margin: 0.8em 0;
+}
+
+:is(.mu-container, .markdown-body) p {
+  orphans:2;
+  widows:2;
+}
+
+:is(.mu-container, .markdown-body) li > :is(ol,ul) {
+  margin: 0 0;
+}
+
+:is(.mu-container, .markdown-body) :is(ul,ol) {
+  padding-left: 30px;
+}
+
+:is(.mu-container, .markdown-body) strong {
+  font-weight:700;
+  color:inherit;
+}
+
+:is(.mu-container, .markdown-body) hr {
+  background-color: var(--nt-light-trait-100);
+  height: 1.5px;
+  border: none;
+  margin:1.5em 0;
+}
+
+:is(.mu-container, .markdown-body) a:not(.mu-copy-header-link) {
+  color: var(--nt-url-text-color);
+  text-decoration: none;
+  border-bottom: 0.05em solid;
+  border-color: var(--nt-url-underline-color);
+  transition: all .1s ease-in;
+}
+
+:is(.mu-container, .markdown-body) mark {
+  border-radius: 4px;
+  color: var(--nt-text-highlight-color);
+  font-weight: inherit;
+  background-color: var(--nt-text-highlight-bg);
+  padding-left: 4px;
+  padding-right: 4px;
+  padding-top: 2px;
+  padding-bottom: 2px;
+  margin-left: 2px;
+  margin-right: 2px;
+}
+
+:is(.mu-container, .markdown-body) blockquote {
+  color: var(--nt-blockquote-text-color);
+  margin-left: 1.75px;
+  margin-right: 0px;
+  border-left: 4px solid var(--nt-blockquote-accent-color);
+  padding: 10px 14px 7px 22px;
+  background-color: var(--nt-blockquote-bg-color);
+  border-top:0;
+  border-right:0;
+  border-bottom:0;
+  border-radius:0;
+  font-size:1em;
+  break-inside:avoid-page;
+}
+
+:is(.mu-container, .markdown-body) blockquote blockquote {
+  padding-right: 0;
+}
+
+.mu-container blockquote::before {
+  display:none !important;
+}
+
+:is(.mu-container, .markdown-body) blockquote > :first-child {
+  margin-top:0;
+}
+
+:is(.mu-container, .markdown-body) blockquote > :last-child {
+  margin-bottom:0;
+}
+
+:is(.mu-container, .markdown-body) :not(pre) > code:not(.mu-code), :is(.mu-container, .markdown-body) tt {
+  border: none;
+  color: var(--nt-code-fence-text-color);
+  background-color: var(--nt-code-fence-bg-color);
+  border-radius: var(--nt-border-radius);
+  padding: 2px 4px 0px 4px;
+  font-size: 0.975em;
+  font-weight: 400;
+  font-family: var(--nt-monospace);
+}
+
+:is(.mu-container, .markdown-body) :is(h1,h2,h3,h4,h5,h6) code {
+  font-size:inherit !important;
+}
+
+:is(.mu-container, .markdown-body) kbd {
+  font-size: 14px;
+  background: var(--nt-kbd-bg-color);
+  border: 1px solid var(--nt-text-accent-color);
+  box-shadow: 0 2px 0 var(--nt-text-accent-color);
+  color: var(--nt-kbd-text-color);
+  font-family:var(--nt-monospace);
+  padding:2px 6px;
+  border-radius:3px;
+}
+
+.mu-container pre.mu-code-block, .markdown-body pre:not(.mermaid) {
+  border: none;
+  color: var(--nt-cm-variable) !important;
+  background-color: var(--nt-code-fence-bg-color) !important;
+  border-radius: var(--nt-border-radius);
+  padding: 2px 4px 0px 4px;
+  font-size: 0.975em;
+  font-weight: 400;
+  font-family: var(--nt-monospace);
+  margin-bottom: 15px;
+  margin-top: 15px;
+  padding-top: 8px;
+  padding-bottom: 6px;
+  padding-left: 8px;
+  line-height:1.6;
+  text-shadow:none;
+  tab-size:4;
+  break-inside:avoid-page;
+}
+
+.mu-container .mu-code-block code.mu-code .mu-content,
+.mu-container .mu-math-container,
+.mu-container .mu-frontmatter {
+  color: var(--nt-cm-variable);
+}
+
+.mu-container pre.mu-code-block:has(.mu-line-numbers-rows) {
+  padding-left:3.5em;
+}
+
+.markdown-body pre {
+  overflow-x:auto;
+}
+
+.mu-container pre.mu-code-block > code, .markdown-body pre > code {
+  font:inherit;
+  color:inherit;
+  text-shadow:none;
+  background:transparent;
+  border:0;
+  padding:0;
+}
+
+:is(.mu-container, .markdown-body) pre .token {
+  text-shadow:none;
+  background:transparent;
+}
+
+:is(.mu-container, .markdown-body) pre .token.comment {
+  color:var(--nt-cm-comment) !important;
+}
+
+:is(.mu-container, .markdown-body) pre .token.prolog {
+  color:var(--nt-cm-comment) !important;
+}
+
+:is(.mu-container, .markdown-body) pre .token.keyword {
+  color:var(--nt-cm-keyword) !important;
+}
+
+:is(.mu-container, .markdown-body) pre .token.tag {
+  color:var(--nt-cm-tag) !important;
+}
+
+:is(.mu-container, .markdown-body) pre .token.attr-name {
+  color:var(--nt-cm-attribute) !important;
+}
+
+:is(.mu-container, .markdown-body) pre .token.attr-value {
+  color:var(--nt-cm-string) !important;
+}
+
+:is(.mu-container, .markdown-body) pre .token.function {
+  color:var(--nt-cm-def) !important;
+}
+
+:is(.mu-container, .markdown-body) pre .token.class-name {
+  color:var(--nt-cm-def) !important;
+}
+
+:is(.mu-container, .markdown-body) pre .token.builtin {
+  color:var(--nt-cm-builtin) !important;
+}
+
+:is(.mu-container, .markdown-body) pre .token.number {
+  color:var(--nt-cm-number) !important;
+}
+
+:is(.mu-container, .markdown-body) pre .token.boolean {
+  color:var(--nt-cm-atom) !important;
+}
+
+:is(.mu-container, .markdown-body) pre .token.constant {
+  color:var(--nt-cm-atom) !important;
+}
+
+:is(.mu-container, .markdown-body) pre .token.string {
+  color:var(--nt-cm-string) !important;
+}
+
+:is(.mu-container, .markdown-body) pre .token.char {
+  color:var(--nt-cm-string) !important;
+}
+
+:is(.mu-container, .markdown-body) pre .token.operator {
+  color:var(--nt-cm-operator) !important;
+}
+
+:is(.mu-container, .markdown-body) pre .token.property {
+  color:var(--nt-cm-property) !important;
+}
+
+:is(.mu-container, .markdown-body) pre .token.punctuation {
+  color:var(--nt-cm-variable) !important;
+}
+
+:is(.mu-container, .markdown-body) pre .token.regex {
+  color:var(--nt-cm-string) !important;
+}
+
+:is(.mu-container, .markdown-body) pre .token.variable {
+  color:var(--nt-cm-variable) !important;
+}
+
+.source-code .CodeMirror {
+  font-family:var(--nt-monospace);
+  color:var(--nt-body-text-color);
+}
+
+.source-code .CodeMirror .cm-comment {
+  color: var(--nt-cm-comment) !important;
+}
+
+.source-code .CodeMirror .cm-keyword {
+  color: var(--nt-cm-keyword) !important;
+}
+
+.source-code .CodeMirror .cm-tag {
+  color: var(--nt-cm-tag) !important;
+}
+
+.source-code .CodeMirror .cm-attribute {
+  color: var(--nt-cm-attribute) !important;
+}
+
+.source-code .CodeMirror .cm-string {
+  color: var(--nt-cm-string) !important;
+  font-variant-ligatures: common-ligatures !important;
+}
+
+.source-code .CodeMirror .cm-def {
+  color: var(--nt-cm-def) !important;
+}
+
+.source-code .CodeMirror .cm-builtin {
+  color: var(--nt-cm-builtin) !important;
+}
+
+.source-code .CodeMirror .cm-number {
+  color: var(--nt-cm-number) !important;
+}
+
+.source-code .CodeMirror .cm-atom {
+  color: var(--nt-cm-atom) !important;
+}
+
+.source-code .CodeMirror .cm-operator {
+  color: var(--nt-cm-operator) !important;
+}
+
+.source-code .CodeMirror .cm-property {
+  color: var(--nt-cm-property) !important;
+}
+
+.source-code .CodeMirror .cm-variable {
+  color: var(--nt-cm-variable) !important;
+}
+
+.source-code .CodeMirror .CodeMirror-cursor {
+  border-left: 2.75px solid var(--nt-code-cursor-color);
+}
+
+:is(.mu-container, .markdown-body) table {
+  padding: 0;
+  word-break: initial;
+  display:table;
+  width:100%;
+  max-width:100%;
+  border-collapse:collapse;
+  line-height:1.6;
+  font-size:1em;
+  font-variant-numeric:tabular-nums;
+  break-inside:avoid-page;
+}
+
+.mu-container .mu-table {
+  margin:.8em 0;
+  padding:0;
+}
+
+.mu-container .mu-table-inner {
+  margin:0;
+}
+
+:is(.mu-container, .markdown-body) table tr:nth-child(2n) {
+  background-color: var(--nt-table-primary-color) !important;
+}
+
+:is(.mu-container, .markdown-body) table tr:nth-child(2n + 1) {
+  background-color: var(--nt-table-secondary-color) !important;
+}
+
+.markdown-body table tr {
+  border-top: 1px solid var(--nt-text-accent-color);
+  margin: 0;
+  padding: 0;
+}
+
+.markdown-body table tr th {
+  font-weight: bold;
+  border: 1px solid var(--nt-text-accent-color);
+  border-bottom: 0;
+  margin: 0;
+  padding: 6px 13px;
+  color:var(--nt-text-color);
+  background:transparent;
+}
+
+.mu-container .mu-table-inner tr th {
+  font-weight: bold;
+  margin: 0;
+  padding: 6px 13px;
+  color:var(--nt-text-color);
+  background:transparent;
+}
+
+.markdown-body table tr td {
+  border: 1px solid var(--nt-text-accent-color);
+  margin: 0;
+  padding: 6px 13px;
+  color:var(--nt-text-color);
+  background:transparent;
+}
+
+.mu-container .mu-table-inner tr td {
+  margin: 0;
+  padding: 6px 13px;
+  color:var(--nt-text-color);
+  background:transparent;
+}
+
+:is(.mu-container, .markdown-body) img {
+  max-width:100%;
+  height:auto;
+}
+
+.mu-container .mu-inline-footnote-identifier, .markdown-body sup.footnote-ref {
+  color: var(--nt-footnote-text-color);
+  background-color: var(--nt-footnote-bg-color);
+}
+
+.mu-container .mu-thematic-break-content {
+  border-color:var(--nt-light-trait-100);
+}
+
+.mu-container li.mu-task-list-item > :is(input,span.mu-task-list-checkbox)::before {
+  box-shadow: none;
+  border-radius: 1px;
+  border: 1.5px solid var(--nt-text-color);
+}
+.mu-container li.mu-task-list-item > .mu-checkbox-checked::before {
+  border-color: var(--nt-todo-bg-color);
+  background: var(--nt-todo-bg-color);
+}
+.mu-container li.mu-task-list-item > .mu-checkbox-checked::after { border-color: var(--nt-todo-tick-color); }
+.mu-container li.mu-task-list-item > .mu-checkbox-checked ~ * { color: var(--nt-text-color); }
+.markdown-body :is(.contains-task-list,ul:has(> .task-list-item)) { padding: 0; margin: .65em 0; }
+.markdown-body .task-list-item { list-style: none; margin: .3em 0; }
+.markdown-body li input[type="checkbox"] {
+  appearance: none;
+  width: 1em;
+  height: 1em;
+  font: inherit;
+  position: relative;
+  display: inline-block;
+  box-sizing: border-box;
+  vertical-align: -.135em;
+  margin: 0 .4em 0 .08em;
+  border: 1.5px solid var(--nt-text-color);
+  border-radius: 1px;
+  opacity: 1;
+}
+.markdown-body li input[type="checkbox"]:checked { background: var(--nt-todo-bg-color); border-color: var(--nt-todo-bg-color); }
+.markdown-body li input[type="checkbox"]:checked::after {
+  content: "";
+  display: block;
+  width: .25em;
+  height: .52em;
+  box-sizing: content-box;
+  border: solid white;
+  border-width: 0 1.6px 1.6px 0;
+  border-style: solid;
+  transform: rotate(42deg);
+  position: absolute;
+  left: .27em;
+  top: .04em;
+}
+
+.mu-container .mu-table-inner tbody tr:first-child td { font-weight: 400; }
+.mu-editor { background-color: var(--nt-bg-color); }
+.markdown-body li:has(> input[type="checkbox"]) { list-style-type:none; }
+.markdown-body ul:has(> li > input[type="checkbox"]) { padding-left: 0; }
+.markdown-body li input[type="checkbox"]:checked { background-color:var(--nt-todo-bg-color) !important; border-color:var(--nt-todo-bg-color) !important; }
+
+.markdown-body pre, .markdown-body pre code { white-space: pre-wrap !important; overflow-wrap: anywhere; }
+.markdown-body tr { break-inside: avoid; }

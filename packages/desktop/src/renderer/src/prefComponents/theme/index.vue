@@ -37,6 +37,10 @@
               @choose="openPicker(key)"
             />
           </div>
+          <theme-import
+            v-if="!followSystemTheme"
+            @imported="name => onSelectChange('theme', name)"
+          />
         </section>
       </template>
     </compound>
@@ -81,6 +85,10 @@
             :label="t(`preferences.theme.filter.${option}`)"
           />
         </el-select>
+        <theme-import
+          :mode="pickerMode"
+          @imported="selectTheme"
+        />
       </div>
       <p
         v-if="visibleThemes.length === 0"
@@ -95,12 +103,12 @@
           type="button"
           class="theme-option"
           :class="{ active: selectedTheme === item.name }"
-          :aria-label="themeLabel(item.name)"
+          :aria-label="item.label"
           :aria-pressed="selectedTheme === item.name"
           @click="selectTheme(item.name)"
         >
           <theme-preview :name="item.name" />
-          <span>{{ themeLabel(item.name) }}</span>
+          <span>{{ item.label }}</span>
         </button>
       </div>
     </el-dialog>
@@ -111,14 +119,14 @@
 import { computed, ref } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useI18n } from 'vue-i18n'
-import { isDarkThemeId } from 'common/theme'
+import { availableThemes, isDarkThemeId } from 'common/theme'
 import { usePreferencesStore, type PreferencesState } from '@/store/preferences'
 import { preferenceLabel } from '../registry'
 import Bool from '../common/bool/index.vue'
 import Compound from '../common/compound/index.vue'
 import ThemeChoice from './choice.vue'
 import ThemePreview from './preview.vue'
-import { themes, themeLabel } from './config'
+import ThemeImport from './themeImport.vue'
 
 defineProps<{ embedded?: boolean }>()
 const { t } = useI18n()
@@ -132,10 +140,14 @@ const pickerOpen = ref(false)
 const query = ref('')
 const filter = ref<(typeof filterOptions)[number]>('all')
 const selectedTheme = computed(() => store[pickerTarget.value])
-const visibleThemes = computed(() => themes.filter(item => {
-  const mode = pickerTarget.value === 'theme' ? filter.value : pickerTarget.value === 'lightModeTheme' ? 'light' : 'dark'
+const pickerMode = computed(() => {
+  if (pickerTarget.value === 'theme') return filter.value
+  return pickerTarget.value === 'lightModeTheme' ? 'light' : 'dark'
+})
+const visibleThemes = computed(() => availableThemes(store.importedThemes).filter(item => {
+  const mode = pickerMode.value
   const matchesMode = mode === 'all' || isDarkThemeId(item.name) === (mode === 'dark')
-  return matchesMode && themeLabel(item.name).toLocaleLowerCase().includes(query.value.trim().toLocaleLowerCase())
+  return matchesMode && item.label.toLocaleLowerCase().includes(query.value.trim().toLocaleLowerCase())
 }))
 const openPicker = (target: ThemeTarget): void => {
   pickerTarget.value = target
@@ -204,10 +216,12 @@ const onSelectChange = (type: keyof PreferencesState, value: unknown): void => {
   gap: 12px;
   margin-bottom: 16px;
 }
+.theme-picker-tools .el-input { flex: 1; min-width: 120px; }
+#setting-theme > .theme-import { margin: 12px 0; }
 .theme-picker-tools .el-select { max-width: 180px; }
 .theme-picker-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
   gap: 12px;
   max-height: 55vh;
   overflow-y: auto;
@@ -223,7 +237,7 @@ const onSelectChange = (type: keyof PreferencesState, value: unknown): void => {
   padding: 0;
   cursor: pointer;
 }
-.theme-option > span:last-child { display: block; padding: 8px; }
+.theme-option > span:last-child { display: block; padding: 8px; overflow-wrap: anywhere; }
 .theme-option.active,
 .theme-option:focus-visible,
 .theme-option:hover {

@@ -1,48 +1,10 @@
-import {
-  THEME_STYLE_ID,
-  COMMON_STYLE_ID,
-  DEFAULT_CODE_FONT_FAMILY,
-  oneDarkThemes,
-  railscastsThemes
-} from '../config'
-import {
-  dark,
-  graphite,
-  materialDark,
-  oneDark,
-  ulysses,
-  dracula,
-  nord,
-  catppuccinMocha,
-  gruvboxDark,
-  tokyoNight,
-  tokyoNightStorm,
-  solarizedDark,
-  ayuDark,
-  ayuMirage,
-  everforestDark,
-  rosePine,
-  rosePineMoon,
-  monokaiPro,
-  synthwave84,
-  horizonDark,
-  palenight,
-  oxocarbonDark,
-  kanagawa,
-  nightfox,
-  cyberdream,
-  catppuccinLatte,
-  gruvboxLight,
-  tokyoNightLight,
-  solarizedLight,
-  ayuLight,
-  everforestLight,
-  rosePineDawn
-} from './themeColor'
+import { isDarkThemeId, isImportedTheme } from 'common/theme'
+import { THEME_STYLE_ID, COMMON_STYLE_ID, DEFAULT_CODE_FONT_FAMILY } from '../config'
+import darkShell from '../assets/themes/dark.theme.css?inline'
+import darkPrism from '../assets/themes/prismjs/dark.theme.css?inline'
+import { notionCss } from './themeColor'
+import { readThemeFile } from './themeFiles'
 import { isLinux } from './index'
-
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-const ORIGINAL_THEME = '#409EFF'
 
 const patchTheme = (css: string): string => {
   return `@media not print {\n${css}\n}`
@@ -55,9 +17,7 @@ const getEmojiPickerPatch = (): string => {
 }
 
 export const addThemeStyle = (theme: string): void => {
-  const isCmRailscasts = railscastsThemes.includes(theme)
-  const isCmOneDark = oneDarkThemes.includes(theme)
-  const isDarkTheme = isCmOneDark || isCmRailscasts
+  const isDarkTheme = isDarkThemeId(theme)
   let themeStyleEle = document.querySelector(`#${THEME_STYLE_ID}`) as HTMLStyleElement | null
   if (!themeStyleEle) {
     themeStyleEle = document.createElement('style')
@@ -65,130 +25,25 @@ export const addThemeStyle = (theme: string): void => {
     document.head.appendChild(themeStyleEle)
   }
 
-  switch (theme) {
-    case 'light':
-      themeStyleEle.innerHTML = patchTheme(
-        ':root {\n  --link-color: var(--linkColor);\n  --blockquote-border-color: var(--blockquoteBorderColor);\n}'
-      )
-      break
-    case 'dark':
-      themeStyleEle.innerHTML = patchTheme(dark())
-      break
-    case 'material-dark':
-      themeStyleEle.innerHTML = patchTheme(materialDark())
-      break
-    case 'ulysses':
-      themeStyleEle.innerHTML = patchTheme(ulysses())
-      break
-    case 'graphite':
-      themeStyleEle.innerHTML = patchTheme(graphite())
-      break
-    case 'one-dark':
-      themeStyleEle.innerHTML = patchTheme(oneDark())
-      break
-    case 'dracula':
-      themeStyleEle.innerHTML = patchTheme(dracula())
-      break
-    case 'nord':
-      themeStyleEle.innerHTML = patchTheme(nord())
-      break
-    case 'catppuccin-mocha':
-      themeStyleEle.innerHTML = patchTheme(catppuccinMocha())
-      break
-    case 'gruvbox-dark':
-      themeStyleEle.innerHTML = patchTheme(gruvboxDark())
-      break
-    case 'tokyo-night':
-      themeStyleEle.innerHTML = patchTheme(tokyoNight())
-      break
-    case 'tokyo-night-storm':
-      themeStyleEle.innerHTML = patchTheme(tokyoNightStorm())
-      break
-    case 'solarized-dark':
-      themeStyleEle.innerHTML = patchTheme(solarizedDark())
-      break
-    case 'ayu-dark':
-      themeStyleEle.innerHTML = patchTheme(ayuDark())
-      break
-    case 'ayu-mirage':
-      themeStyleEle.innerHTML = patchTheme(ayuMirage())
-      break
-    case 'everforest-dark':
-      themeStyleEle.innerHTML = patchTheme(everforestDark())
-      break
-    case 'rose-pine':
-      themeStyleEle.innerHTML = patchTheme(rosePine())
-      break
-    case 'rose-pine-moon':
-      themeStyleEle.innerHTML = patchTheme(rosePineMoon())
-      break
-    case 'monokai-pro':
-      themeStyleEle.innerHTML = patchTheme(monokaiPro())
-      break
-    case 'synthwave-84':
-      themeStyleEle.innerHTML = patchTheme(synthwave84())
-      break
-    case 'horizon-dark':
-      themeStyleEle.innerHTML = patchTheme(horizonDark())
-      break
-    case 'palenight':
-      themeStyleEle.innerHTML = patchTheme(palenight())
-      break
-    case 'oxocarbon-dark':
-      themeStyleEle.innerHTML = patchTheme(oxocarbonDark())
-      break
-    case 'kanagawa':
-      themeStyleEle.innerHTML = patchTheme(kanagawa())
-      break
-    case 'nightfox':
-      themeStyleEle.innerHTML = patchTheme(nightfox())
-      break
-    case 'cyberdream':
-      themeStyleEle.innerHTML = patchTheme(cyberdream())
-      break
-    case 'catppuccin-latte':
-      themeStyleEle.innerHTML = patchTheme(catppuccinLatte())
-      break
-    case 'gruvbox-light':
-      themeStyleEle.innerHTML = patchTheme(gruvboxLight())
-      break
-    case 'tokyo-night-light':
-      themeStyleEle.innerHTML = patchTheme(tokyoNightLight())
-      break
-    case 'solarized-light':
-      themeStyleEle.innerHTML = patchTheme(solarizedLight())
-      break
-    case 'ayu-light':
-      themeStyleEle.innerHTML = patchTheme(ayuLight())
-      break
-    case 'everforest-light':
-      themeStyleEle.innerHTML = patchTheme(everforestLight())
-      break
-    case 'rose-pine-dawn':
-      themeStyleEle.innerHTML = patchTheme(rosePineDawn())
-      break
-    default:
-      break
+  const shell = isDarkTheme ? darkShell + '\n' + darkPrism : ''
+  const base = shell + '\n' + notionCss(theme)
+  themeStyleEle.textContent = patchTheme(base)
+  themeStyleEle.dataset.theme = theme
+  if (isImportedTheme(theme)) {
+    const style = themeStyleEle
+    void readThemeFile(theme, 'imported').then(css => {
+      // The user can pick another theme while disk I/O is in flight.
+      if (css && style.dataset.theme === theme) {
+        style.textContent = patchTheme(shell + '\n' + css)
+      }
+    })
   }
 
-  // workaround: use dark icons
-  document.body.classList.remove('dark')
-  if (isDarkTheme) {
-    document.body.classList.add('dark')
-  }
-
+  document.body.classList.toggle('dark', isDarkTheme)
   const cm = document.querySelector('.CodeMirror')
   if (cm) {
-    cm.classList.remove('cm-s-default')
-    cm.classList.remove('cm-s-one-dark')
-    cm.classList.remove('cm-s-railscasts')
-    if (isCmOneDark) {
-      cm.classList.add('cm-s-one-dark')
-    } else if (isCmRailscasts) {
-      cm.classList.add('cm-s-railscasts')
-    } else {
-      cm.classList.add('cm-s-default')
-    }
+    cm.classList.remove('cm-s-default', 'cm-s-one-dark', 'cm-s-railscasts')
+    cm.classList.add(isDarkTheme ? 'cm-s-railscasts' : 'cm-s-default')
   }
 }
 
@@ -260,7 +115,7 @@ export const addCustomStyle = (options: CustomStyleOptions): void => {
     customStyleEle.id = 'custom-styles'
     document.head.appendChild(customStyleEle)
   }
-  customStyleEle.innerHTML = customCss
+  customStyleEle.textContent = customCss
 }
 
 export interface AddStylesOptions extends CommonStyleOptions {

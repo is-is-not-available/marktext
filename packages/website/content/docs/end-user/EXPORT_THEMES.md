@@ -1,23 +1,9 @@
-# Themes (Export)
+# Export themes
 
-MarkText allows you to modify the appearance of the document that you want to export. By default we provide three themes: Academic, GitHub and Liber (writing theme).
+Open **File → Export**, choose PDF or styled HTML, then open **Theme**. The six built-in [Notion themes](THEMES.md) and your imported CSS are available here. The export choice is saved separately from the editor theme.
 
-## Install a theme
+Use **Import CSS** to add a stylesheet from this dialog. The import also appears in **Preferences → Appearance**. Use `.markdown-body` to style the exported article and `@media print` for print-specific rules. See [writing a theme](THEMES.md#write-a-theme) for an example.
 
-You can install a theme by copying the `.css` file to `themes/export/` directory inside the [application data directory](APPLICATION_DATA_DIRECTORY.md) location but you may need to restart MarkText to detect the theme.
+The default export preset is **Notion Light Classic**. Select a light theme for a white paper background, even while editing with a dark theme. Choose **Overwrite theme font** in the style settings to adjust font family, size and line spacing.
 
-## Create a theme
-
-MarkText use the GitHub theme as basic style that is always available. A custom theme can add additional styles but have to overwrite the GitHub style to make changes such as font family or the underling for heading. You can see all predefined styles [here](https://github.com/sindresorhus/github-markdown-css/blob/gh-pages/github-markdown.css). An example for custom themes can be found [here](https://github.com/marktext/marktext/blob/develop/packages/desktop/src/renderer/src/assets/themes/export/academic.theme.css) and [here](https://github.com/marktext/marktext/blob/develop/packages/desktop/src/renderer/src/assets/themes/export/liber.theme.css).
-
-### Theme settings
-
-A theme currently only have a name (`A-z0-9 -`) that is defined by a CSS comment at the first line like:
-
-```css
-/** Liber **/
-
-.markdown-body {
-  /* ... */
-}
-```
+Existing CSS files under `themes/export/` in the [application data directory](APPLICATION_DATA_DIRECTORY.md) remain available for export only. MarkText checks the directory when the export dialog opens.

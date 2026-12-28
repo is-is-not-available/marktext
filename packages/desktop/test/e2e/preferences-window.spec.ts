@@ -3,7 +3,7 @@ import en from '../../static/locales/en.json'
 import type { ElectronApplication, Page } from 'playwright'
 import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
-import { expectNoRendererErrors, launchWithMarkdown } from './helpers'
+import { expectNoRendererErrors, launchWithMarkdown, sendIpcToRenderer } from './helpers'
 
 const openSettings = async(app: ElectronApplication, editor: Page): Promise<Page> => {
   const opened = app.waitForEvent('window')
@@ -116,25 +116,69 @@ test('theme picker keeps fixed and system theme choices separate and preserves c
     const settings = await openSettings(app, page)
     await settings.getByRole('button', { name: 'Appearance', exact: true }).click()
     await settings.locator('#setting-theme .selected-theme').click()
-    await expect(settings.locator('.theme-option')).toHaveCount(33)
-    await settings.getByRole('textbox', { name: 'Search themes', exact: true }).fill('Dracula')
+    await expect(settings.locator('.theme-option')).toHaveCount(6)
+    await settings.getByRole('textbox', { name: 'Search themes', exact: true }).fill('Notion Dark Enhanced')
     await expect(settings.locator('.theme-option')).toHaveCount(1)
-    await settings.getByRole('button', { name: 'Dracula', exact: true }).click()
-    await expect.poll(async() => (await preferences(app)).theme).toBe('dracula')
+    await settings.getByRole('button', { name: 'Notion Dark Enhanced', exact: true }).click()
+    await expect.poll(async() => (await preferences(app)).theme).toBe('notion-dark-enhanced')
     await expect(page.locator('body')).toHaveClass(/dark/)
     await settings.getByRole('switch', { name: 'Follow system appearance', exact: true }).locator('..').click()
     await settings.locator('#setting-lightModeTheme .selected-theme').click()
-    await expect(settings.getByRole('button', { name: 'Dracula', exact: true })).toHaveCount(0)
-    await settings.getByRole('button', { name: 'Solarized Light', exact: true }).click()
-    await expect.poll(() => preferences(app)).toMatchObject({ lightModeTheme: 'solarized-light', darkModeTheme: 'dark' })
+    await expect(settings.getByRole('button', { name: 'Notion Dark Enhanced', exact: true })).toHaveCount(0)
+    await settings.getByRole('button', { name: 'Notion Light Enhanced', exact: true }).click()
+    await expect.poll(() => preferences(app)).toMatchObject({ lightModeTheme: 'notion-light-enhanced', darkModeTheme: 'dark' })
     await settings.locator('#setting-darkModeTheme .selected-theme').click()
-    await expect(settings.getByRole('button', { name: 'Solarized Light', exact: true })).toHaveCount(0)
-    await settings.getByRole('button', { name: 'Nord', exact: true }).click()
-    await expect.poll(() => preferences(app)).toMatchObject({ lightModeTheme: 'solarized-light', darkModeTheme: 'nord' })
+    await expect(settings.getByRole('button', { name: 'Notion Light Enhanced', exact: true })).toHaveCount(0)
+    await settings.getByRole('button', { name: 'Notion Darker Classic', exact: true }).click()
+    await expect.poll(() => preferences(app)).toMatchObject({ lightModeTheme: 'notion-light-enhanced', darkModeTheme: 'notion-darker-classic' })
     await settings.locator('.pref-sidebar input').fill('customCss')
     await settings.locator('.pref-autocomplete li').first().click()
     await expect(settings.locator('#setting-customCss')).toHaveAttribute('open', '')
     await expect(settings.locator('.custom-css-input')).toHaveValue('/* retained */')
+    await expectNoRendererErrors(app)
+  } finally {
+    await app.close()
+  }
+})
+
+test('CSS imports are shared across windows with independent export selection', async() => {
+  const { app, page } = await launchWithMarkdown('# Shared themes\n', {
+    preferences: { language: 'en', theme: 'light', followSystemTheme: false },
+    suppressErrorDialog: true
+  })
+  try {
+    const settings = await openSettings(app, page)
+    await settings.getByRole('button', { name: 'Appearance', exact: true }).click()
+    const input = settings.locator('#setting-theme input[type=file]')
+    const css = (name: string, contents: string) => ({
+      name, mimeType: 'text/css', buffer: Buffer.from(contents)
+    })
+    await input.setInputFiles(css('invalid.css', '</style><script>bad()</script>'))
+    await expect(settings.locator('#setting-theme [role=alert]')).toContainText('invalid.css')
+    const ocean = css('Ocean Dark.css', ':root{--editorBgColor:#123456;} #write h1{color:teal!important}')
+    await input.setInputFiles([ocean, css('Snow.css', ':root{--editorBgColor:white;}')])
+    await expect(page.locator('.mu-container h1').first()).toHaveCSS('color', 'rgb(0, 128, 128)')
+    await input.setInputFiles(ocean)
+    await expect.poll(() => preferences(app)).toMatchObject({
+      theme: 'imported-dark-Ocean Dark.css',
+      importedThemes: ['imported-dark-Ocean Dark.css', 'imported-light-Snow.css']
+    })
+    await closeSettings(app, settings)
+    await sendIpcToRenderer(app, 'mt::show-export-dialog', 'pdf')
+    const dialog = page.locator('.print-settings-dialog')
+    await dialog.getByRole('tab', { name: 'Theme', exact: true }).click()
+    const select = dialog.locator('#pane-theme .el-select')
+    await select.click()
+    await expect(page.getByRole('option', { name: 'Ocean Dark' })).toBeVisible()
+    await page.getByRole('option', { name: 'Snow', exact: true }).click()
+    await dialog.locator('#pane-theme input[type=file]').setInputFiles(
+      css('Paper.css', '.markdown-body {color:navy;}')
+    )
+    await expect(select).toContainText('Paper')
+    await expect.poll(() => preferences(app)).toMatchObject({
+      theme: 'imported-dark-Ocean Dark.css',
+      importedThemes: ['imported-dark-Ocean Dark.css', 'imported-light-Snow.css', 'imported-light-Paper.css']
+    })
     await expectNoRendererErrors(app)
   } finally {
     await app.close()

@@ -144,43 +144,9 @@
     },
     "theme": {
       "theme": "&Theme",
-      "dark": "Dark",
       "followThemDisabled": "Theme selection disabled when following system theme",
       "lightThemes": "Light Themes",
-      "darkThemes": "Dark Themes",
-      "ayuDark": "Ayu Dark",
-      "ayuLight": "Ayu Light",
-      "ayuMirage": "Ayu Mirage",
-      "cadmiumDark": "Cadmium Dark",
-      "cadmiumLight": "Cadmium Light",
-      "catppuccinLatte": "Catppuccin Latte",
-      "catppuccinMocha": "Catppuccin Mocha",
-      "cyberdream": "cyberdream",
-      "dracula": "Dracula",
-      "everforestDark": "Everforest Dark",
-      "everforestLight": "Everforest Light",
-      "graphiteLight": "Graphite Light",
-      "gruvboxDark": "Gruvbox Dark",
-      "gruvboxLight": "Gruvbox Light",
-      "horizonDark": "Horizon Dark",
-      "kanagawa": "Kanagawa",
-      "materialDark": "Material Dark",
-      "monokaiPro": "Monokai Pro",
-      "nightfox": "Nightfox",
-      "nord": "Nord",
-      "oneDark": "One Dark",
-      "oxocarbonDark": "Oxocarbon Dark",
-      "palenight": "Palenight",
-      "rosePine": "Rosé Pine",
-      "rosePineDawn": "Rosé Pine Dawn",
-      "rosePineMoon": "Rosé Pine Moon",
-      "solarizedDark": "Solarized Dark",
-      "solarizedLight": "Solarized Light",
-      "synthwave84": "Synthwave '84",
-      "tokyoNight": "Tokyo Night",
-      "tokyoNightLight": "Tokyo Night Light",
-      "tokyoNightStorm": "Tokyo Night Storm",
-      "ulyssesLight": "Ulysses Light"
+      "darkThemes": "Dark Themes"
     }
   },
   "contextMenu": {
@@ -344,7 +310,7 @@
     },
     "theme": {
       "label": "Theme",
-      "description": "You can change the document appearance by choosing a theme or create a handcrafted one.",
+      "description": "Import trusted CSS once, then choose separate themes for editing and export.",
       "theme": "Theme"
     },
     "headerFooter": {
@@ -389,11 +355,6 @@
         "default": "Default",
         "simple": "Simple",
         "styled": "Styled"
-      },
-      "themes": {
-        "academic": "Academic",
-        "default": "GitHub (Default)",
-        "liber": "Liber"
       }
     }
   },
@@ -707,6 +668,8 @@
       "lightModeTheme": "Light mode theme",
       "darkModeTheme": "Dark mode theme",
       "customCss": "Custom CSS",
+      "importCss": "Import CSS",
+      "importFailed": "Could not import {names}. Choose a valid, self-contained CSS file up to 1 MB.",
       "chooseTheme": "Choose theme",
       "chooseFor": "Choose {name}",
       "searchThemes": "Search themes",

@@ -16,7 +16,8 @@ describe('theme launch background colour (#3957)', () => {
     expect(getThemeBackgroundColor('dracula')).toBe('#282a36')
     expect(getThemeBackgroundColor('nord')).toBe('#2e3440')
     expect(getThemeBackgroundColor('tokyo-night')).toBe('#1a1b26')
-    expect(getThemeBackgroundColor('dark')).toBe('#282828')
+    expect(getThemeBackgroundColor('dark')).toBe('#2f3437')
+    expect(getThemeBackgroundColor('notion-darker-enhanced')).toBe('#191919')
     expect(getThemeBackgroundColor('one-dark')).toBe('#282c34')
   })
 

@@ -19,14 +19,6 @@ vi.hoisted(() => {
   w.window.fileUtils ??= { isFile: async() => false, readFile: async() => '' }
 })
 
-// NOTE: `academic.theme.css?inline` / `liber.theme.css?inline` resolve to an
-// EMPTY string under vitest (no CSS `?inline` transform is configured), so the
-// academic/liber branch contributes no CSS in this environment. We therefore
-// characterize the branch *dispatch* (academic/liber take the inline path and
-// never touch `window.fileUtils`/`window.marktext`, unlike a disk theme name)
-// rather than asserting a theme-specific selector token, which is unavailable
-// here.
-
 const loadPdf = async() => {
   return import('@/util/pdf')
 }
@@ -44,28 +36,42 @@ describe('getCssForOptions', () => {
     w.window.fileUtils = { isFile: async() => false, readFile: async() => '' }
   })
 
-  it('academic/liber take the inline-theme branch (no disk access required)', async() => {
+  it('uses Notion Light Classic for old export presets without disk access', async() => {
     const { getCssForOptions } = await loadPdf()
-    // Remove the disk surfaces entirely: if academic/liber tried a disk read
-    // these would throw. They must not.
-    const w = globalThis as unknown as { window: Record<string, unknown> }
-    delete w.window.marktext
-    delete w.window.fileUtils
-
-    await expect(getCssForOptions({ theme: 'academic' })).resolves.toBeTypeOf('string')
-    await expect(getCssForOptions({ theme: 'liber' })).resolves.toBeTypeOf('string')
+    const fallback = await getCssForOptions({})
+    expect(fallback).toContain('Notion Light Classic')
+    for (const theme of ['default', 'academic', 'liber', '../hidden.css', 'C:\\secret.css']) {
+      expect(await getCssForOptions({ theme })).toBe(fallback)
+    }
   }, 20000)
 
-  it('appends no theme CSS for theme:"default" (disk lookup misses) or {}', async() => {
+  it('renders all six built-ins for both print and styled HTML', async() => {
     const { getCssForOptions } = await loadPdf()
-    // 'default' is NOT special-cased: it falls into the disk branch, which
-    // reads window.marktext.paths + window.fileUtils.isFile (→ false here).
-    const def = await getCssForOptions({ theme: 'default' })
-    const empty = await getCssForOptions({})
+    const { builtInThemes } = await import('common/theme')
+    expect(builtInThemes).toHaveLength(6)
+    for (const { name, label } of builtInThemes) {
+      for (const type of ['pdf', 'styledHtml']) {
+        const css = await getCssForOptions({ theme: name, type })
+        expect(css).toContain(label)
+        expect(css).toContain('--nt-bg-color:')
+        expect(css).toContain('.markdown-body')
+      }
+    }
+  })
 
-    expect(def).toBe(empty)
-    expect(def).not.toContain('Georgia')
-    expect(def).toContain('.markdown-body{')
+  it('resolves imported CSS from the shared folder and rejects closing style tags', async() => {
+    const { getCssForOptions } = await loadPdf()
+    const w = globalThis as unknown as { window: { fileUtils: Record<string, unknown> } }
+    const readFile = vi.fn(async() => '.markdown-body h1{color:teal}')
+    w.window.fileUtils = { isFile: async() => true, readFile }
+    const theme = 'imported-light-Ocean.css'
+    expect(await getCssForOptions({ theme })).toContain('color:teal')
+    expect(readFile).toHaveBeenCalledWith('/userData/themes/imported/' + theme, 'utf8')
+    readFile.mockResolvedValue('</STYLE><script>bad()</script>')
+    expect(await getCssForOptions({ theme })).not.toContain('bad()')
+    readFile.mockClear()
+    await getCssForOptions({ theme: '../secret.css' })
+    expect(readFile).not.toHaveBeenCalled()
   })
 
   it('reads a custom theme name from disk via window.fileUtils', async() => {
@@ -77,10 +83,10 @@ describe('getCssForOptions', () => {
     w.window.fileUtils = { isFile, readFile }
 
     const { getCssForOptions } = await loadPdf()
-    const css = await getCssForOptions({ theme: 'mytheme' })
+    const css = await getCssForOptions({ theme: 'mytheme.css' })
 
     expect(css).toContain('.custom{}')
-    expect(isFile).toHaveBeenCalledWith('/userData/themes/export/mytheme')
+    expect(isFile).toHaveBeenCalledWith('/userData/themes/export/mytheme.css')
   })
 
   it('omits the disk theme CSS when the theme file is absent', async() => {
@@ -90,7 +96,7 @@ describe('getCssForOptions', () => {
     w.window.fileUtils = { isFile: async() => false, readFile: async() => '.custom{}' }
 
     const { getCssForOptions } = await loadPdf()
-    const css = await getCssForOptions({ theme: 'mytheme' })
+    const css = await getCssForOptions({ theme: 'mytheme.css' })
 
     expect(css).not.toContain('.custom{}')
   })
@@ -104,7 +110,7 @@ describe('getCssForOptions', () => {
     w.window.fileUtils = { isFile: async() => true, readFile: async() => '.a > .b{color:red}' }
 
     const { getCssForOptions } = await loadPdf()
-    const css = await getCssForOptions({ theme: 'mytheme' })
+    const css = await getCssForOptions({ theme: 'mytheme.css' })
 
     expect(css).toContain('.a > .b{color:red}')
   })
@@ -136,7 +142,7 @@ describe('getCssForOptions', () => {
 
     const { getCssForOptions } = await loadPdf()
     const css = await getCssForOptions({
-      theme: 'mytheme',
+      theme: 'mytheme.css',
       fontFamily: 'Foo',
       fontSize: 14,
       lineHeight: 1.6

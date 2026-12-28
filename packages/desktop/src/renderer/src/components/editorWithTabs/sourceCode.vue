@@ -29,7 +29,7 @@ import { wordCount as getWordCount } from '@muyajs/core'
 import { adjustCursor, isWindows } from '../../util'
 import { getSourceExtraKeys } from '../../codeMirror/keybindings'
 import bus from '../../bus'
-import { oneDarkThemes, railscastsThemes } from '@/config'
+import { isDarkThemeId } from 'common/theme'
 
 interface MuyaIndexCursorLike {
   anchor: CodeMirror.Position
@@ -431,10 +431,8 @@ onMounted(() => {
     viewportMargin: Infinity
   }
 
-  if (railscastsThemes.includes(theme.value)) {
+  if (isDarkThemeId(theme.value)) {
     codeMirrorConfig.theme = 'railscasts'
-  } else if (oneDarkThemes.includes(theme.value)) {
-    codeMirrorConfig.theme = 'one-dark'
   }
 
   bus.on('file-loaded', handleFileChange)

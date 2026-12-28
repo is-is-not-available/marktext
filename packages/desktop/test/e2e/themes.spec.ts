@@ -17,7 +17,7 @@ test.describe('Theme switching', () => {
   })
 
   test('Switch to a dark theme adds body.dark', async() => {
-    await clickMenuById(app, 'dracula')
+    await clickMenuById(app, 'notion-dark-enhanced')
     await expect(page.locator('body')).toHaveClass(/(^|\s)dark(\s|$)/)
   })
 
@@ -30,18 +30,10 @@ test.describe('Theme switching', () => {
   })
 
   test('Switch back to dark theme re-applies body.dark', async() => {
-    await clickMenuById(app, 'nord')
+    await clickMenuById(app, 'notion-darker-classic')
     await expect(page.locator('body')).toHaveClass(/(^|\s)dark(\s|$)/)
   })
 
-  // Item 282 — Prism code-block syntax highlighting token colors follow the
-  // active theme. The @muyajs/core engine runs prism.highlightElement over the
-  // code block content (codeBlockContent/index.ts), emitting standard Prism
-  // token classes (span.token.keyword, span.token.number, …). Each theme ships
-  // a matching Prism CSS (assets/themes/prismjs/<theme>.theme.css) that colors
-  // those tokens. We assert the keyword token color is themed (non-default) and
-  // differs between a dark theme (dracula) and the light baseline. Real pixel
-  // fidelity stays manual; this just proves the wiring is live and theme-aware.
   test('Prism code-block token color follows the active theme', async() => {
     await setSourceMarkdown(page, app, '```js\nconst answer = 42\n```\n')
 
@@ -63,7 +55,7 @@ test.describe('Theme switching', () => {
       })
     }
 
-    await clickMenuById(app, 'dracula')
+    await clickMenuById(app, 'notion-dark-enhanced')
     await expect(page.locator('body')).toHaveClass(/(^|\s)dark(\s|$)/)
     let darkColor = ''
     await expect

@@ -1,19 +1,20 @@
-import baseStyle from '@/assets/styles/index.css?inline'
+import { notionCss } from '@/util/themeColor'
 
-const themeStyles = import.meta.glob('../../assets/themes/*.theme.css', {
-  query: '?inline', import: 'default', eager: true
-}) as Record<string, string>
-
-export const themePreviewStyle = (name: string): Record<string, string> => {
-  const source = baseStyle + (themeStyles[`../../assets/themes/${name}.theme.css`] ?? '')
-  const variables = new Map<string, string>()
-  for (const match of source.matchAll(/--(editorBgColor|editorColor|themeColor|codeBgColor)\s*:\s*([^;]+);/g)) {
-    variables.set(match[1], match[2].trim())
+export const themePreviewStyle = (name: string, custom = ''): Record<string, string> => {
+  const source = notionCss(name) + '\n' + custom
+  const style: Record<string, string> = {
+    background: 'var(--editorBgColor)',
+    color: 'var(--editorColor)',
+    '--preview-link': 'var(--themeColor)',
+    '--preview-code': 'var(--codeBgColor)',
+    '--preview-heading': 'var(--nt-light-trait-100)',
+    '--preview-inline': 'var(--nt-code-fence-text-color)'
   }
-  return {
-    background: variables.get('editorBgColor') ?? 'transparent',
-    color: variables.get('editorColor') ?? 'inherit',
-    '--preview-link': variables.get('themeColor') ?? 'currentColor',
-    '--preview-code': variables.get('codeBgColor') ?? 'transparent'
+  // Scope variables to each swatch so previews never recolor adjacent cards.
+  for (const block of source.matchAll(/:root\s*\{([^}]+)\}/g)) {
+    for (const match of block[1].matchAll(/(--(?:nt-[\w-]+|editorBgColor|editorColor|themeColor|codeBgColor))\s*:\s*([^;]+);/g)) {
+      style[match[1]] = match[2].trim()
+    }
   }
+  return style
 }

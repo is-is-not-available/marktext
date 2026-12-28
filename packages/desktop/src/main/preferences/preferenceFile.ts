@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto'
+import { isDarkThemeId, resolveSavedTheme } from 'common/theme'
 import { existsSync, mkdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { sync as writeAtomic } from 'write-file-atomic'
@@ -45,6 +47,34 @@ export const preferenceDefaults = (dark = false): UserPreferences & Record<strin
   return defaults as UserPreferences & Record<string, unknown>
 }
 
+// Only migrate exact copies of the standalone Notion ports. Even a one-line
+// user edit must stay in customCss and continue to override the chosen theme.
+const standaloneThemes = new Map([
+  ['8069cf65f15601dc0b54c7801bc845cd8f73497821a6dac6217c57412a50a3ac', 'light'],
+  ['c034a3561272c4baa4a2778b59bda28d8e32a434cd98b2a64dea7817c27f3788', 'notion-light-enhanced'],
+  ['96fcbbacb62694fca0256edb88a882e8dd0790737fc6cf7de6d18e34f4f3b2c9', 'dark'],
+  ['7347219157fd6cc9becaa4a7140fa47615d0df3a36c6a8d8290f759e2847f9dc', 'notion-dark-enhanced'],
+  ['f96fa56261bb9dccccf06af2e3e42615e37efd21dce35d4a882394239a0843be', 'notion-darker-classic'],
+  ['df8e1ab634f578307a4e71bd8ac709872e42451a521fa1e542b05d5010336ba0', 'notion-darker-enhanced']
+])
+
+const migrateThemes = (prefs: UserPreferences): void => {
+  for (const key of ['theme', 'lightModeTheme', 'darkModeTheme'] as const) {
+    prefs[key] = resolveSavedTheme(prefs[key], prefs.importedThemes)
+  }
+  const css = prefs.customCss.replace(/\r\n/g, '\n').trim()
+  if (!css.startsWith('/** Notion ')) return
+  const match = standaloneThemes.get(createHash('sha256').update(css).digest('hex'))
+  if (match) {
+    prefs.theme = match
+    if (prefs.followSystemTheme) {
+      if (isDarkThemeId(match)) prefs.darkModeTheme = match
+      else prefs.lightModeTheme = match
+    }
+    prefs.customCss = ''
+  }
+}
+
 /** Invalid files are kept read-only; valid files retain unknown keys without interpreting them. */
 export class PreferenceFile {
   readonly exists: boolean
@@ -76,6 +106,7 @@ export class PreferenceFile {
     } catch (error) {
       readOnly = (error as NodeJS.ErrnoException).code !== 'ENOENT'
     }
+    migrateThemes(this._value)
     this.readOnly = readOnly
   }
 

@@ -1,7 +1,7 @@
 <template>
   <span
     class="theme-preview"
-    :style="themePreviewStyle(name)"
+    :style="themePreviewStyle(name, custom)"
     aria-hidden="true"
   >
     <strong>Aa</strong>
@@ -12,7 +12,19 @@
 
 <script setup lang="ts">
 import { themePreviewStyle } from './previews'
-defineProps<{ name: string }>()
+import { ref, watch } from 'vue'
+import { isImportedTheme } from 'common/theme'
+import { readThemeFile } from '@/util/themeFiles'
+
+const props = defineProps<{ name: string }>()
+const custom = ref('')
+watch(() => props.name, async name => {
+  custom.value = ''
+  if (isImportedTheme(name)) {
+    const css = await readThemeFile(name, 'imported')
+    if (name === props.name) custom.value = css
+  }
+}, { immediate: true })
 </script>
 
 <style scoped>
@@ -28,9 +40,11 @@ defineProps<{ name: string }>()
 }
 .theme-preview strong {
   font-size: 24px;
+  color: var(--preview-heading);
 }
 .preview-link { color: var(--preview-link); }
 .theme-preview code {
+  color: var(--preview-inline);
   background: var(--preview-code);
   padding: 2px 6px;
   border-radius: 3px;

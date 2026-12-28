@@ -1,8 +1,8 @@
+import { builtInThemes } from 'common/theme'
 import bus from '../bus'
 import { delay, isMac } from '@/util'
 import { isUpdatable } from './utils'
 import getCommandDescriptionById from './descriptions'
-import { t } from '../i18n'
 
 export { default as FileEncodingCommand } from './fileEncoding'
 export { default as LineEndingCommand } from './lineEnding'
@@ -531,38 +531,11 @@ const commands: CommandDescriptor[] = [
 
   {
     id: 'window.change-theme',
-    subcommands: [
-      {
-        id: 'window.change-theme-light',
-        description: 'Cadmium Light',
-        value: 'light'
-      },
-      {
-        id: 'window.change-theme-dark',
-        description: 'Dark',
-        value: 'dark'
-      },
-      {
-        id: 'window.change-theme-graphite',
-        description: 'Graphite',
-        value: 'graphite'
-      },
-      {
-        id: 'window.change-theme-material-dark',
-        description: 'Material Dark',
-        value: 'material-dark'
-      },
-      {
-        id: 'window.change-theme-one-dark',
-        description: 'One Dark',
-        value: 'one-dark'
-      },
-      {
-        id: 'window.change-theme-ulysses',
-        description: 'Ulysses',
-        value: 'ulysses'
-      }
-    ],
+    subcommands: builtInThemes.map(({ name, label }) => ({
+      id: 'window.change-theme-' + name,
+      description: label,
+      value: name
+    })),
     executeSubcommand: async(_, theme) => {
       window.electron.ipcRenderer.send('mt::set-user-preference', { theme })
     }
@@ -697,24 +670,7 @@ export const getCommandsWithDescriptions = async(): Promise<CommandDescriptor[]>
         item.description = getCommandDescriptionById(id)
       }
 
-      if (id === 'window.change-theme' && subcommands && Array.isArray(subcommands)) {
-        for (const subcommand of subcommands) {
-          const { value } = subcommand
-          if (value === 'light') {
-            subcommand.description = t('menu.theme.cadmiumLight')
-          } else if (value === 'dark') {
-            subcommand.description = t('menu.theme.dark')
-          } else if (value === 'graphite') {
-            subcommand.description = t('menu.theme.graphiteLight')
-          } else if (value === 'material-dark') {
-            subcommand.description = t('menu.theme.materialDark')
-          } else if (value === 'one-dark') {
-            subcommand.description = t('menu.theme.oneDark')
-          } else if (value === 'ulysses') {
-            subcommand.description = t('menu.theme.ulyssesLight')
-          }
-        }
-      }
+      if (id === 'window.change-theme') continue
 
       if (subcommands && Array.isArray(subcommands)) {
         updateDescriptions(subcommands)

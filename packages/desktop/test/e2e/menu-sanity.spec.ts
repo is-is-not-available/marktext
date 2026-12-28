@@ -54,8 +54,8 @@ test.describe('Application menu wiring', () => {
       'autoSaveMenuItem',
       'dark',
       'light',
-      'dracula',
-      'nord'
+      'notion-dark-enhanced',
+      'notion-darker-classic'
     ]
     const present = await app.evaluate(({ Menu }, ids) => {
       const menu = Menu.getApplicationMenu()

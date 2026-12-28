@@ -73,6 +73,7 @@
   "followSystemTheme": true,
   "lightModeTheme": "light",
   "darkModeTheme": "dark",
+  "importedThemes": [],
   "customCss": "",
   "spellcheckerEnabled": false,
   "spellcheckerNoUnderline": false,

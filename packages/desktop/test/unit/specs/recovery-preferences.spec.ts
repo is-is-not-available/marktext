@@ -16,6 +16,22 @@ afterEach(() =>
 )
 
 describe('tolerant preference persistence', () => {
+  it('retains imported themes, migrates removed presets and preserves edited CSS', () => {
+    const directory = profile()
+    const imported = 'imported-dark-Ocean.css'
+    const customCss = '/** Notion Light Classic **/\nbody{color:red}'
+    writeFileSync(join(directory, 'preferences.json'), JSON.stringify({
+      theme: 'dracula', lightModeTheme: 'graphite', darkModeTheme: imported,
+      importedThemes: [imported], customCss
+    }))
+    const file = new PreferenceFile(directory)
+    expect(file.get()).toMatchObject({
+      theme: 'dark', lightModeTheme: 'light', darkModeTheme: imported, customCss
+    })
+    expect(file.update({ theme: imported }).status).toBe('persisted')
+    expect(new PreferenceFile(directory).get().theme).toBe(imported)
+  })
+
   it('defaults CJK compatibility on for existing profiles and persists opting out', () => {
     const directory = profile()
     writeFileSync(join(directory, 'preferences.json'), JSON.stringify({ autoSave: true }))

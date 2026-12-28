@@ -106,11 +106,10 @@ test.describe('#4997 icon-only controls in the editor window', () => {
       for (const theme of [
         'light',
         'dark',
-        'ayu-light',
-        'one-dark',
-        'solarized-light',
-        'solarized-dark',
-        'ulysses'
+        'notion-light-enhanced',
+        'notion-dark-enhanced',
+        'notion-darker-classic',
+        'notion-darker-enhanced'
       ]) {
         const previousStyle = await themeStyle.textContent()
         await page.evaluate((theme) => {

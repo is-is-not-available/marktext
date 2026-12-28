@@ -144,43 +144,9 @@
     },
     "theme": {
       "theme": "&Thema",
-      "dark": "Donker",
       "followThemDisabled": "Themaselectie uitgeschakeld bij het volgen van systeemthema",
       "lightThemes": "Lichte thema's",
-      "darkThemes": "Donkere thema's",
-      "ayuDark": "Ayu Dark",
-      "ayuLight": "Ayu Light",
-      "ayuMirage": "Ayu Mirage",
-      "cadmiumDark": "Cadmium Dark",
-      "cadmiumLight": "Cadmium Light",
-      "catppuccinLatte": "Catppuccin Latte",
-      "catppuccinMocha": "Catppuccin Mocha",
-      "cyberdream": "cyberdream",
-      "dracula": "Dracula",
-      "everforestDark": "Everforest Dark",
-      "everforestLight": "Everforest Light",
-      "graphiteLight": "Graphite Light",
-      "gruvboxDark": "Gruvbox Dark",
-      "gruvboxLight": "Gruvbox Light",
-      "horizonDark": "Horizon Dark",
-      "kanagawa": "Kanagawa",
-      "materialDark": "Material Dark",
-      "monokaiPro": "Monokai Pro",
-      "nightfox": "Nightfox",
-      "nord": "Nord",
-      "oneDark": "One Dark",
-      "oxocarbonDark": "Oxocarbon Dark",
-      "palenight": "Palenight",
-      "rosePine": "Rosé Pine",
-      "rosePineDawn": "Rosé Pine Dawn",
-      "rosePineMoon": "Rosé Pine Moon",
-      "solarizedDark": "Solarized Dark",
-      "solarizedLight": "Solarized Light",
-      "synthwave84": "Synthwave '84",
-      "tokyoNight": "Tokyo Night",
-      "tokyoNightLight": "Tokyo Night Light",
-      "tokyoNightStorm": "Tokyo Night Storm",
-      "ulyssesLight": "Ulysses Light"
+      "darkThemes": "Donkere thema's"
     }
   },
   "contextMenu": {
@@ -389,11 +355,6 @@
         "default": "Standaard",
         "simple": "Eenvoudig",
         "styled": "Opgemaakt"
-      },
-      "themes": {
-        "academic": "Academisch",
-        "default": "GitHub (Standaard)",
-        "liber": "Liber"
       }
     }
   },
@@ -707,6 +668,8 @@
       "lightModeTheme": "Thema lichte modus",
       "darkModeTheme": "Thema donkere modus",
       "customCss": "Aangepaste CSS",
+      "importCss": "CSS importeren",
+      "importFailed": "Kan {names} niet importeren. Kies een zelfstandig CSS-bestand van maximaal 1 MB.",
       "chooseTheme": "Thema kiezen",
       "chooseFor": "{name} kiezen",
       "searchThemes": "Thema’s zoeken",

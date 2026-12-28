@@ -41,14 +41,11 @@ test.describe('Issue #5539 editor text legibility', () => {
     if (app) await app.close()
   })
 
-  // Each theme's opaque code foreground, as its Prism theme declares it.
   const cases: Array<[string, string]> = [
-    ['light', 'rgb(77, 77, 77)'],
-    ['ayu-light', 'rgb(87, 95, 102)'],
-    ['dark', 'rgb(248, 248, 242)'],
-    // graphite's --editorColor is translucent, so the code foreground cannot
-    // simply follow it.
-    ['graphite', 'rgb(80, 85, 88)']
+    ['light', 'rgb(55, 53, 47)'],
+    ['notion-light-enhanced', 'rgb(55, 53, 47)'],
+    ['dark', 'rgb(235, 235, 235)'],
+    ['notion-darker-classic', 'rgb(193, 193, 193)']
   ]
 
   for (const [theme, expected] of cases) {

@@ -144,43 +144,9 @@
     },
     "theme": {
       "theme": "&Motyw",
-      "dark": "Ciemny",
       "followThemDisabled": "Wybór motywu jest wyłączony, gdy aplikacja podąża za motywem systemu",
       "lightThemes": "Jasne motywy",
-      "darkThemes": "Ciemne motywy",
-      "ayuDark": "Ayu Dark",
-      "ayuLight": "Ayu Light",
-      "ayuMirage": "Ayu Mirage",
-      "cadmiumDark": "Cadmium Dark",
-      "cadmiumLight": "Cadmium Light",
-      "catppuccinLatte": "Catppuccin Latte",
-      "catppuccinMocha": "Catppuccin Mocha",
-      "cyberdream": "cyberdream",
-      "dracula": "Dracula",
-      "everforestDark": "Everforest Dark",
-      "everforestLight": "Everforest Light",
-      "graphiteLight": "Graphite Light",
-      "gruvboxDark": "Gruvbox Dark",
-      "gruvboxLight": "Gruvbox Light",
-      "horizonDark": "Horizon Dark",
-      "kanagawa": "Kanagawa",
-      "materialDark": "Material Dark",
-      "monokaiPro": "Monokai Pro",
-      "nightfox": "Nightfox",
-      "nord": "Nord",
-      "oneDark": "One Dark",
-      "oxocarbonDark": "Oxocarbon Dark",
-      "palenight": "Palenight",
-      "rosePine": "Rosé Pine",
-      "rosePineDawn": "Rosé Pine Dawn",
-      "rosePineMoon": "Rosé Pine Moon",
-      "solarizedDark": "Solarized Dark",
-      "solarizedLight": "Solarized Light",
-      "synthwave84": "Synthwave '84",
-      "tokyoNight": "Tokyo Night",
-      "tokyoNightLight": "Tokyo Night Light",
-      "tokyoNightStorm": "Tokyo Night Storm",
-      "ulyssesLight": "Ulysses Light"
+      "darkThemes": "Ciemne motywy"
     }
   },
   "contextMenu": {
@@ -389,11 +355,6 @@
         "default": "Domyślny",
         "simple": "Prosty",
         "styled": "Sformatowany"
-      },
-      "themes": {
-        "academic": "Akademicki",
-        "default": "GitHub (domyślny)",
-        "liber": "Liber"
       }
     }
   },
@@ -707,6 +668,8 @@
       "lightModeTheme": "Motyw trybu jasnego",
       "darkModeTheme": "Motyw trybu ciemnego",
       "customCss": "Własny CSS",
+      "importCss": "Importuj CSS",
+      "importFailed": "Nie można zaimportować {names}. Wybierz samodzielny plik CSS do 1 MB.",
       "chooseTheme": "Wybierz motyw",
       "chooseFor": "Wybierz {name}",
       "searchThemes": "Szukaj motywów",

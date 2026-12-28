@@ -144,43 +144,9 @@
     },
     "theme": {
       "theme": "&Тема",
-      "dark": "Тёмная",
       "followThemDisabled": "Выбор темы отключён при следовании системной теме",
       "lightThemes": "Светлые темы",
-      "darkThemes": "Тёмные темы",
-      "ayuDark": "Ayu Dark",
-      "ayuLight": "Ayu Light",
-      "ayuMirage": "Ayu Mirage",
-      "cadmiumDark": "Cadmium Dark",
-      "cadmiumLight": "Cadmium Light",
-      "catppuccinLatte": "Catppuccin Latte",
-      "catppuccinMocha": "Catppuccin Mocha",
-      "cyberdream": "cyberdream",
-      "dracula": "Dracula",
-      "everforestDark": "Everforest Dark",
-      "everforestLight": "Everforest Light",
-      "graphiteLight": "Graphite Light",
-      "gruvboxDark": "Gruvbox Dark",
-      "gruvboxLight": "Gruvbox Light",
-      "horizonDark": "Horizon Dark",
-      "kanagawa": "Kanagawa",
-      "materialDark": "Material Dark",
-      "monokaiPro": "Monokai Pro",
-      "nightfox": "Nightfox",
-      "nord": "Nord",
-      "oneDark": "One Dark",
-      "oxocarbonDark": "Oxocarbon Dark",
-      "palenight": "Palenight",
-      "rosePine": "Rosé Pine",
-      "rosePineDawn": "Rosé Pine Dawn",
-      "rosePineMoon": "Rosé Pine Moon",
-      "solarizedDark": "Solarized Dark",
-      "solarizedLight": "Solarized Light",
-      "synthwave84": "Synthwave '84",
-      "tokyoNight": "Tokyo Night",
-      "tokyoNightLight": "Tokyo Night Light",
-      "tokyoNightStorm": "Tokyo Night Storm",
-      "ulyssesLight": "Ulysses Light"
+      "darkThemes": "Тёмные темы"
     }
   },
   "contextMenu": {
@@ -389,11 +355,6 @@
         "default": "По умолчанию",
         "simple": "Простой",
         "styled": "Стилизованный"
-      },
-      "themes": {
-        "academic": "Академическая",
-        "default": "GitHub (по умолчанию)",
-        "liber": "Liber"
       }
     }
   },
@@ -707,6 +668,8 @@
       "lightModeTheme": "Тема светлого режима",
       "darkModeTheme": "Тема тёмного режима",
       "customCss": "Пользовательский CSS",
+      "importCss": "Импорт CSS",
+      "importFailed": "Не удалось импортировать {names}. Выберите автономный файл CSS до 1 МБ.",
       "chooseTheme": "Выбрать тему",
       "chooseFor": "Выбрать {name}",
       "searchThemes": "Поиск тем",

@@ -155,11 +155,11 @@
           </div>
           <cur-select
             :description="t('exportSettings.theme.theme')"
-            more="https://marktext.me/docs/export-themes"
             :value="theme"
             :options="themeList"
             :on-change="(value: unknown) => onSelectChange('theme', value)"
           />
+          <theme-import @imported="name => onSelectChange('theme', name)" />
         </el-tab-pane>
         <el-tab-pane
           v-if="isPrintable"
@@ -283,7 +283,10 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onBeforeUnmount, watch, type Ref } from 'vue'
+import ThemeImport from '@/prefComponents/theme/themeImport.vue'
+import { usePreferencesStore } from '@/store/preferences'
+import { isCssFilename, readThemeFile } from '@/util/themeFiles'
+import { computed, ref, onMounted, onBeforeUnmount, watch, type Ref } from 'vue'
 import bus from '../../bus'
 import { loadExportSettings, saveExportSettings } from './persistence'
 import Bool from '@/prefComponents/common/bool/index.vue'
@@ -297,7 +300,7 @@ import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
 
 const exportType = ref('')
-const themesLoaded = ref(false)
+const preferences = usePreferencesStore()
 const isPrintable = ref(true)
 const showExportSettingsDialog = ref(false)
 const activeName = ref('page')
@@ -316,8 +319,12 @@ const fontSize = ref(14)
 const lineHeight = ref(1.5)
 const autoNumberingHeadings = ref(false)
 const showFrontMatter = ref(false)
-const theme = ref('default')
-const themeList = ref(getExportThemeList())
+const theme = ref('light')
+const diskThemes = ref<{ value: string; label: string }[]>([])
+const themeList = computed(() => [
+  ...getExportThemeList(preferences.importedThemes),
+  ...diskThemes.value
+])
 const pageSizeList = ref(getPageSizeList())
 const headerFooterTypes = ref(getHeaderFooterTypes())
 const headerType = ref(0)
@@ -395,7 +402,6 @@ onBeforeUnmount(() => {
 })
 
 const updateTranslations = () => {
-  themeList.value = getExportThemeList()
   pageSizeList.value = getPageSizeList()
   headerFooterTypes.value = getHeaderFooterTypes()
 }
@@ -411,10 +417,7 @@ const showDialog = (type: unknown) => {
   showExportSettingsDialog.value = true
   bus.emit('editor-blur')
 
-  if (!themesLoaded.value) {
-    themesLoaded.value = true
-    loadThemesFromDisk()
-  }
+  void loadThemesFromDisk()
 }
 
 const handleClicked = () => {
@@ -430,7 +433,7 @@ const handleClicked = () => {
     pageMarginLeft: pageMarginLeft.value,
     autoNumberingHeadings: autoNumberingHeadings.value,
     showFrontMatter: showFrontMatter.value,
-    theme: theme.value === 'default' ? null : theme.value,
+    theme: theme.value,
     tocTitle: tocTitle.value,
     tocIncludeTopHeading: tocIncludeTopHeading.value
   }
@@ -511,37 +514,27 @@ const onSelectChange = (key: string, value: unknown) => {
   }
 }
 
-const loadThemesFromDisk = async () => {
-  // marktext.paths is attached to `window` at runtime by bootstrap.ts but
-  // isn't part of the typed contextBridge surface. Cast through `unknown`.
-  const marktext = (window as unknown as { marktext?: { paths?: { userDataPath?: string } } })
-    .marktext
-  const userDataPath = marktext?.paths?.userDataPath
-  if (!userDataPath) return
-  const themeDir = window.path.join(userDataPath, 'themes/export')
-
-  if (!(await window.fileUtils.isDirectory(themeDir))) return
-  let filenames: string[]
+// Keep manually installed export-only CSS files available to existing users.
+const loadThemesFromDisk = async(): Promise<void> => {
+  const entries: { value: string; label: string }[] = []
   try {
-    filenames = await window.fileUtils.readdir(themeDir)
-  } catch {
-    return
-  }
-
-  for (const filename of filenames) {
-    const fullname = window.path.join(themeDir, filename)
-    if (!/.+\.css$/i.test(filename)) continue
-    if (!(await window.fileUtils.isFile(fullname))) continue
-    try {
-      const buf = await window.fileUtils.readFile(fullname)
-      const content = buf instanceof Uint8Array ? new TextDecoder('utf-8').decode(buf) : String(buf)
-      const match = content.match(/^(?:\/\*+[ \t]*([A-z0-9 -]+)[ \t]*(?:\*+\/|[\n\r])?)/)
-      const label = match && match[1] ? match[1] : filename
-      themeList.value.push({ value: filename, label })
-    } catch (e) {
-      console.error('loadThemesFromDisk failed:', e)
+    const { userDataPath } = window.marktext?.paths as { userDataPath: string }
+    const path = window.path.join(userDataPath, 'themes/export')
+    const exists = await window.fileUtils.isDirectory(path)
+    if (exists) {
+      const filenames = await window.fileUtils.readdir(path)
+      for (const value of filenames.filter(isCssFilename)) {
+        const css = await readThemeFile(value, 'export')
+        if (!css) continue
+        const label = css.match(/^\/\*+\s*([^*\r\n]+?)\s*\*+\//)?.[1] || value
+        entries.push({ value, label })
+      }
     }
+  } catch {
+    // The optional directory may disappear between opening and reading it.
   }
+  diskThemes.value = entries
+  if (!themeList.value.some(item => item.value === theme.value)) theme.value = 'light'
 }
 </script>
 

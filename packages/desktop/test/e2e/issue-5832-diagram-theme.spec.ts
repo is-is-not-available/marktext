@@ -20,7 +20,7 @@ const markdown = [
 test('Mermaid connectors and arrowheads follow dark themes on startup and switching (#5832)', async() => {
   test.setTimeout(90000)
   const { app, page } = await launchWithMarkdown(markdown, {
-    preferences: { theme: 'dracula', followSystemTheme: false }
+    preferences: { theme: 'notion-dark-enhanced', followSystemTheme: false }
   })
   const connectors = '.mu-diagram-preview .messageLine0, .mu-diagram-preview .messageLine1, .mu-diagram-preview .flowchart-link'
   const colors = async(selector: string, property: 'fill' | 'stroke') =>
@@ -33,7 +33,7 @@ test('Mermaid connectors and arrowheads follow dark themes on startup and switch
     if (process.env.DIAGRAM_THEME_SCREENSHOT) {
       await page.screenshot({ path: process.env.DIAGRAM_THEME_SCREENSHOT })
     }
-    for (const theme of ['dracula', 'light', 'nord', 'material-dark', 'dark', 'light']) {
+    for (const theme of ['notion-dark-enhanced', 'light', 'notion-darker-classic', 'notion-darker-enhanced', 'dark', 'light']) {
       await clickMenuById(app, theme)
       const expected = theme === 'light' ? 'rgb(51, 51, 51)' : 'rgb(211, 211, 211)'
       await expect.poll(() => colors(connectors, 'stroke')).toEqual([expected, expected, expected])

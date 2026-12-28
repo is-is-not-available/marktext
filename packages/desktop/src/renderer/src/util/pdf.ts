@@ -1,6 +1,7 @@
 import { escapeHTML, unescapeHTML } from '@muyajs/core'
-import academicTheme from '@/assets/themes/export/academic.theme.css?inline'
-import liberTheme from '@/assets/themes/export/liber.theme.css?inline'
+import { isImportedTheme } from 'common/theme'
+import { isCssFilename, readThemeFile } from './themeFiles'
+import { notionCss } from './themeColor'
 import { deepClone } from '../util'
 import { sanitize, EXPORT_DOMPURIFY_CONFIG, TOC_DOMPURIFY_CONFIG } from '../util/dompurify'
 
@@ -54,26 +55,15 @@ export const getCssForOptions = async(options: PdfCssOptions): Promise<string> =
     output += 'pre.front-matter{display:none!important;}'
   }
 
-  if (theme) {
-    if (theme === 'academic') {
-      output += academicTheme
-    } else if (theme === 'liber') {
-      output += liberTheme
-    } else {
-      const { userDataPath } = window.marktext!.paths as { userDataPath: string }
-      const themePath = window.path.join(userDataPath, 'themes/export', theme)
-      if (await window.fileUtils.isFile(themePath)) {
-        try {
-          const buf = await window.fileUtils.readFile(themePath)
-          const themeCSS =
-            buf instanceof Uint8Array ? new TextDecoder('utf-8').decode(buf) : String(buf)
-          output += themeCSS
-        } catch {
-          // Export without the optional theme if it cannot be read.
-        }
-      }
-    }
+  const name = typeof theme === 'string' ? theme : 'light'
+  let custom = ''
+  if (isCssFilename(name)) {
+    if (isImportedTheme(name)) custom = await readThemeFile(name, 'imported')
+    if (!custom) custom = await readThemeFile(name, 'export')
   }
+  // Use the selected palette across the entire exported page, including gutters.
+  output += custom || notionCss(name) + '\nbody{background-color:var(--nt-bg-color);}'
+  output += '\n'
 
   // Font options. Emitted AFTER the theme CSS so the "Overwrite theme font"
   // settings win the cascade: a selected export theme also sets `.markdown-body`

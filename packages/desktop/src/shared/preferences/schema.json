@@ -437,6 +437,12 @@
     "type": "string",
     "default": "dark"
   },
+  "importedThemes": {
+    "description": "Theme--Imported CSS filenames.--internal",
+    "type": "array",
+    "items": { "type": "string" },
+    "default": []
+  },
   "customCss": {
     "description": "Custom CSS--Custom CSS to apply to the current theme.--internal",
     "type": "string",

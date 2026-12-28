@@ -18,7 +18,7 @@
 import { useI18n } from 'vue-i18n'
 import SettingRow from '../common/settingRow.vue'
 import ThemePreview from './preview.vue'
-import { themeLabel } from './config'
+import { themeLabel } from 'common/theme'
 defineProps<{ description: string; value: string }>()
 defineEmits<{ choose: [] }>()
 const { t } = useI18n()
